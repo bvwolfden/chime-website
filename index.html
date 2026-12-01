@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clann — Your family, connected.</title>
-    <meta name="description" content="Clann keeps your family close — a live family map, arrival alerts, screen time you can actually see, calm limits and bonus time, and safe-driving peace of mind. One private app, no ads.">
+    <title>Quimby family app: screen time &amp; location, just ask</title>
+    <meta name="description" content="Quimby is the free family app for iPhone where you change screen time and location rules by just asking. Bedtime that ends gently, Driving Safety for teens, Drive To, AI Controls and a live family map. Nothing changes until you confirm.">
     <meta name="theme-color" content="#0F3D34">
 
     <!-- Open Graph / social -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Clann — Your family, connected.">
-    <meta property="og:description" content="Live family map, arrival alerts, screen time you can actually see, and safe-driving peace of mind — one calm, private app for your whole family.">
-    <meta property="og:url" content="https://prvail.ai">
-    <meta property="og:image" content="https://prvail.ai/assets/hero-illustration.png">
+    <meta property="og:title" content="Quimby family app: screen time &amp; location, just ask">
+    <meta property="og:description" content="The free family app where you change screen time and location rules by just asking. Nothing changes until you confirm.">
+    <meta property="og:url" content="https://askquimby.com">
+    <meta property="og:image" content="https://askquimby.com/assets/hero-illustration.png">
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" type="image/png" href="assets/mark.png">
@@ -22,6 +22,19 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+    <script>
+    /* Hero variant, decided before first paint. Source of truth is the Mixpanel flag "web_hero_variant" (see assets/analytics.js);
+       here we only apply a cached value (localStorage "quimby_hero_variant") or the review override ?hero=A|B. */
+    (function () {
+        var d = document.documentElement, k = 'quimby_hero_variant', v = null, o = null;
+        try { var q = new URLSearchParams(location.search).get('hero'); if (q === 'A' || q === 'B') o = q; else { var c = localStorage.getItem(k); if (c === 'A' || c === 'B') v = c; } } catch (e) {}
+        window.__heroOverride = !!o;
+        window.__setHero = function (x) { d.classList.remove('hero-pending', 'hero-A', 'hero-B'); d.classList.add('hero-' + x); window.__heroVariant = x; };
+        var first = o || v;
+        if (first) { window.__setHero(first); window.__heroDecided = true; }
+        else { d.classList.add('hero-pending'); setTimeout(function () { if (!window.__heroDecided) { window.__setHero('B'); window.__heroDecided = true; } }, 600); }
+    })();
+    </script>
     <style>
         :root {
             --ink: #0F3D34;      /* deep green — primary text */
@@ -302,239 +315,603 @@
         .gallery img { width: 100%; height: auto; display: block; border-radius: 26px; box-shadow: var(--shadow); background: #0F3D34; }
         .gallery figcaption { text-align: center; font-size: 14px; font-weight: 600; margin-top: 14px; }
         .gallery-hint { text-align: center; font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+        /* ---------- 2026-11 story refresh ---------- */
+        .fine { margin-top: 16px; font-size: 14px; color: var(--muted); }
+        .faq-wrap { max-width: 760px; }
+        details.faq { background: var(--white); border: 1px solid var(--line); border-radius: 16px; margin-bottom: 12px; overflow: hidden; }
+        details.faq summary { list-style: none; cursor: pointer; padding: 20px 24px; font-size: 17px; font-weight: 600; display: flex; justify-content: space-between; gap: 16px; }
+        details.faq summary::-webkit-details-marker { display: none; }
+        details.faq[open] .chev { transform: rotate(45deg); }
+        .chev { color: var(--green); font-size: 22px; line-height: 1; transition: transform .15s; }
+        details.faq .ans { padding: 0 24px 20px; color: var(--muted); font-size: 16px; }
+
+        /* =====================================================================
+           2026-11 design pass (round 2). Scales, parallax stage, phones, buttons.
+           Loaded last so it refines the base styles above. Brand colours and
+           Fraunces / Inter unchanged.
+           ===================================================================== */
+        :root {
+            /* spacing scale (8px base) */
+            --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; --s6: 64px; --s7: 96px;
+            /* type scale */
+            --t-sm: 14px; --t-body: 16px; --t-lede: 18px;
+            --t-h3: 20px; --t-h2: clamp(30px, 4vw, 44px); --t-h1: clamp(42px, 6vw, 68px);
+            --sec: clamp(56px, 8vw, 96px);
+        }
+        body { background: var(--paper); }
+        section { padding: var(--sec) 0; }
+        .sec-head h2, .detail h2, .final h2 { font-size: var(--t-h2); line-height: 1.1; }
+        .detail p.d-lede, .sec-head p, .final p { font-size: var(--t-lede); }
+        .checks li { font-size: var(--t-body); }
+        .detail { gap: clamp(32px, 6vw, 72px); }
+        .detail-copy { max-width: 34em; }
+
+        /* ---------- Parallax stage (fixed behind everything) ---------- */
+        .bg-stage { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; contain: strict; }
+        .bg-layer { position: absolute; inset: -8% 0; opacity: 0; will-change: transform, opacity; transform: translate3d(0,0,0); }
+        .bg-family {
+            opacity: 1;
+            background: url('assets/hero-illustration.jpg') center 30% / cover no-repeat;
+            -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.2) 60%, rgba(0,0,0,0) 95%);
+                    mask-image: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.2) 60%, rgba(0,0,0,0) 95%);
+        }
+        .bg-layer svg { width: 100%; height: 100%; display: block; }
+        .bg-warm { background: radial-gradient(60% 50% at 80% 20%, rgba(234,219,200,.75), rgba(234,219,200,0) 70%), radial-gradient(50% 40% at 10% 80%, rgba(123,174,159,.22), rgba(123,174,159,0) 70%); }
+        .hero { overflow: visible; }
+
+        @keyframes bgFamily { 0% { opacity: 1; transform: translate3d(0,0,0) scale(1); } 9% { opacity: 0; transform: translate3d(0,-4vh,0) scale(1.05); } 100% { opacity: 0; transform: translate3d(0,-4vh,0) scale(1.05); } }
+        @keyframes bgMap { 0%,5% { opacity: 0; transform: translate3d(0,6vh,0) scale(1.06); } 10% { opacity: .7; } 42% { opacity: .7; transform: translate3d(0,-5vh,0) scale(1); } 52%,100% { opacity: 0; transform: translate3d(0,-7vh,0) scale(1); } }
+        @keyframes bgRings { 0%,42% { opacity: 0; transform: translate3d(0,5vh,0) scale(.96); } 52% { opacity: .85; } 72% { opacity: .85; transform: translate3d(0,-4vh,0) scale(1.03); } 80%,100% { opacity: 0; transform: translate3d(0,-5vh,0) scale(1.04); } }
+        @keyframes bgWarm { 0%,72% { opacity: 0; transform: translate3d(0,4vh,0); } 84%,100% { opacity: 1; transform: translate3d(0,-2vh,0); } }
+        @supports (animation-timeline: scroll()) {
+            .bg-layer { animation-timing-function: linear; animation-fill-mode: both; animation-duration: 1ms; animation-timeline: scroll(root block); }
+            .bg-family { animation-name: bgFamily; }
+            .bg-map { animation-name: bgMap; }
+            .bg-rings { animation-name: bgRings; }
+            .bg-warm { animation-name: bgWarm; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .bg-layer { animation: none !important; transform: none !important; }
+            .bg-family { opacity: .9; }
+            .bg-map, .bg-rings, .bg-warm { display: none; }
+        }
+
+        /* ---------- Buttons: one size, two styles ---------- */
+        .btn { box-sizing: border-box; min-height: 56px; min-width: 208px; padding: 0 var(--s4); justify-content: center; border: 1.5px solid transparent; border-radius: 14px; font-size: var(--t-body); line-height: 1.1; text-align: left; }
+        .btn-primary { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+        .btn-ghost { background: rgba(255,255,255,.55); border-color: var(--ink); color: var(--ink); text-align: center; }
+        .btn-ghost:hover { background: var(--white); border-color: var(--ink); }
+        .hero-actions .btn { width: 232px; height: 56px; padding: 0 var(--s3); }
+        .nav-cta { min-height: 0; min-width: 0; padding: 10px 18px; border-radius: 12px; border: 0; }
+        @media (max-width: 520px) { .hero-actions { flex-direction: column; align-items: center; } .hero-actions .btn { width: 100%; max-width: 320px; } }
+
+        /* ---------- Header logo ---------- */
+        .brand img { height: 34px; width: auto; display: block; }
+
+        /* ---------- Phones: one component, one shadow ---------- */
+        .phone {
+            position: relative; width: 100%; max-width: 280px; margin: 0 auto;
+            border: 8px solid #10231d; border-radius: 40px; overflow: hidden; background: #10231d;
+            box-shadow: 0 24px 48px -24px rgba(15,61,52,.45), 0 8px 16px -8px rgba(15,61,52,.2);
+            aspect-ratio: 600 / 1304;
+        }
+        .phone.lg { max-width: 300px; }
+        .phone img, .phone video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: var(--paper); }
+        .phone .stack-item { opacity: 0; transition: opacity .8s ease; }
+        .phone .stack-item.on { opacity: 1; }
+        .phone .stack-item:first-child { opacity: 1; }
+        .phone.js .stack-item:first-child:not(.on) { opacity: 0; }
+        h1, h2 { text-wrap: balance; }
+        .phone.top video { object-fit: contain; object-position: top; }
+        .device-col > div { width: 100%; max-width: 300px; }
+        .panel-card { width: 100%; max-width: 380px; margin: 0 auto; border-radius: 28px; overflow: hidden; background: #1f3a30; box-shadow: 0 24px 48px -24px rgba(15,61,52,.45), 0 8px 16px -8px rgba(15,61,52,.2); }
+        .panel-card img { width: 100%; height: auto; display: block; }
+        .hero-inner { padding: 48px 0 64px; }
+        .nav-ask { color: var(--ink) !important; font-weight: 600 !important; display: inline-flex; align-items: center; gap: 6px; }
+        .nav-ask .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--coral); }
+        .typed-ask { margin: 0 0 var(--s3); max-width: 30em; }
+        .typed-label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--sage); margin-bottom: 8px; }
+        .typed-box { display: flex; align-items: center; min-height: 52px; padding: 0 var(--s2); background: var(--white); border: 1.5px solid var(--line); border-radius: 26px; box-shadow: var(--shadow-sm); font-size: var(--t-body); color: var(--ink); transition: opacity .5s ease; }
+        .typed-box.fade { opacity: 0; }
+        .caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 2px; background: var(--green); animation: blink 1s steps(1) infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+        @media (prefers-reduced-motion: reduce) { .caret { display: none; animation: none; } .typed-box { transition: none; } }
+        @media (max-width: 900px) { .typed-ask { margin-left: auto; margin-right: auto; text-align: left; } }
+        .ask-band { background: linear-gradient(180deg, rgba(255,255,255,.7), rgba(239,243,236,.8)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        .ask-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 72px); align-items: center; }
+        .ask-copy .kicker { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--sage); margin-bottom: 14px; }
+        .ask-copy h2 { font-size: clamp(36px, 5vw, 56px); line-height: 1.05; margin-bottom: 18px; }
+        .ask-copy .d-lede { font-size: var(--t-lede); color: var(--muted); margin-bottom: var(--s4); }
+        .ask-list { list-style: none; display: flex; flex-direction: column; gap: var(--s3); }
+        .bubble { display: inline-block; max-width: 100%; background: var(--green); color: #fff; padding: 12px 18px; border-radius: 20px 20px 6px 20px; font-size: var(--t-body); font-weight: 500; }
+        .ask-list p { margin-top: 8px; padding-left: 4px; font-size: var(--t-sm); color: var(--muted); }
+        .ask-phones { display: flex; gap: var(--s3); justify-content: center; align-items: flex-start; }
+        .ask-phones figure { flex: 1 1 0; max-width: 240px; margin: 0; }
+        .ask-phones figure:last-child { margin-top: var(--s6); }
+        .ask-phones figcaption { text-align: center; font-size: var(--t-sm); font-weight: 600; margin-top: var(--s2); }
+        @media (max-width: 900px) { .ask-grid { grid-template-columns: 1fr; } .ask-phones figure:last-child { margin-top: var(--s4); } }
+        @media (max-width: 480px) { .ask-phones { gap: var(--s2); } }
+        .flow-wrap { display: block; }
+        .maybe.tk img.fb { object-fit: contain; object-position: top; background: var(--paper); }
+        .flow-copy { max-width: 40em; margin: 0 auto var(--s5); text-align: center; }
+        .flow-copy .checks { display: inline-flex; text-align: left; }
+        .flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: var(--s3); align-items: start; }
+        .flow-step { display: flex; flex-direction: column; align-items: center; gap: var(--s2); }
+        .flow-step > .phone { max-width: 240px; }
+        .step-label { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
+        .step-label i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--paper); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
+        .flow-arrow { align-self: center; color: var(--green); font-size: 28px; margin-top: var(--s7); opacity: .6; }
+        .notif { display: flex; gap: 12px; width: 100%; max-width: 340px; padding: 12px 14px; background: rgba(255,255,255,.86); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow-sm); text-align: left; }
+        .notif + .notif { margin-top: var(--s2); }
+        .n-ico { flex: 0 0 38px; width: 38px; height: 38px; border-radius: 9px; background: var(--cream); display: flex; align-items: center; justify-content: center; }
+        .n-ico img { height: 24px; width: auto; }
+        .n-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+        .n-txt b { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; margin-top: 2px; }
+        .n-txt p { font-size: 14px; line-height: 1.35; color: #36524a; margin-top: 2px; }
+        .maybe .fb { display: none; }
+        .maybe.nf .pri { display: none; }
+        .maybe.nf .fb { display: block; }
+        .maybe.tk { position: relative; width: 100%; }
+        .maybe.tk img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .maybe.la { width: 100%; max-width: 300px; margin-top: var(--s1); }
+        .maybe.la img { width: 100%; height: auto; display: block; border-radius: 20px; box-shadow: var(--shadow-sm); }
+        .maybe.la.nf { display: none; }
+        .flow.armed .reveal, .flow.armed .notif { opacity: 0; transform: translate3d(0, 16px, 0); transition: opacity .6s ease var(--d, 0ms), transform .6s ease var(--d, 0ms); }
+        .flow.armed.in .reveal, .flow.armed.in .notif { opacity: 1; transform: none; }
+        @media (max-width: 880px) { .flow { grid-template-columns: 1fr; gap: var(--s4); } .flow-arrow { margin: 0; transform: rotate(90deg); justify-self: center; } }
+        @media (prefers-reduced-motion: reduce) { .flow.armed .reveal, .flow.armed .notif { opacity: 1; transform: none; transition: none; } }
+        /* ---------- Dark-green hero composition (Quimby hero, variant B) ---------- */
+        .hero { background: radial-gradient(900px 700px at 78% 40%, rgba(60,120,100,.38), rgba(60,120,100,0) 70%), linear-gradient(135deg, #0F3D34 0%, #0C332B 55%, #092823 100%); overflow: hidden; }
+        .hero .eyebrow { color: #A9CFC2; background: rgba(169,207,194,.14); }
+        .hero h1 { color: #F1E6D4; }
+        .hero h1 .em { color: #9CC7B8; }
+        .hero .lede { color: rgba(241,230,212,.88); }
+        .hero .hero-note { color: #A9CFC2; }
+        .hero .hero-note svg { fill: #9CC7B8; }
+        .hero .typed-label { color: #A9CFC2; }
+        .hero .btn-primary { background: #EADBC8; border-color: #EADBC8; color: #0F3D34; }
+        .hero .btn-primary:hover { background: #F6EBDD; }
+        .hero .btn-ghost { background: transparent; border-color: rgba(234,219,200,.7); color: #EADBC8; }
+        .hero .btn-ghost:hover { background: rgba(234,219,200,.12); border-color: #EADBC8; }
+        .hero .hero-dots i { background: #9CC7B8; } .hero .hero-dots i.on { background: #EADBC8; }
+        .hero .phone { border-color: #07140F; }
+        .hero-phones { position: relative; width: 100%; max-width: 300px; margin: 0 auto; }
+        .hero-phones .hero-stack { position: relative; z-index: 3; }
+        .side-phone { position: absolute; width: 240px; aspect-ratio: 1206/2622; border: 8px solid #07140F; border-radius: 38px; overflow: hidden; background: #07140F; box-shadow: 0 40px 80px -20px rgba(0,0,0,.6); z-index: 1; top: 40px; }
+        .side-phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+        .side-phone.sl { left: -170px; transform: rotate(-9deg); }
+        .side-phone.sr { right: -190px; transform: rotate(9deg); top: 70px; }
+        @media (max-width: 1100px) { .side-phone { display: none; } }
+        .hero-inner { padding-bottom: 96px; }
+        @media (min-width: 1101px) { .hero .lede, .hero .typed-ask { max-width: 500px; } }
+        .lock-line { margin-top: var(--s3); font-size: var(--t-body); color: var(--muted); }
+        .lock-line b { color: var(--ink); font-weight: 600; }
+        .float-wrap { position: relative; max-width: 280px; margin: 0 auto; }
+        .float-card { position: absolute; left: -64px; bottom: 48px; width: 320px; margin: 0; z-index: 4; }
+        .float-card img { width: 100%; height: auto; display: block; border-radius: 22px; box-shadow: 0 24px 48px -16px rgba(15,10,40,.5), 0 8px 16px -8px rgba(15,10,40,.3); }
+        .float-card figcaption { text-align: center; font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 8px; }
+        .float-card.armed { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity .7s ease .2s, transform .7s ease .2s; }
+        .float-card.armed.in { opacity: 1; transform: none; }
+        @media (max-width: 880px) { .float-card { position: relative; left: auto; bottom: auto; margin: var(--s3) auto 0; width: 100%; max-width: 320px; } }
+        @media (prefers-reduced-motion: reduce) { .float-card.armed { opacity: 1; transform: none; transition: none; } }
+        /* Hero A/B: only the active variant's text is shown; the headline and sub-line stay hidden (no layout shift) until it is decided. */
+        html:not(.hero-A) .hv-A, html.hero-A .hv-B { display: none; }
+        html.hero-pending .hero h1, html.hero-pending .hero .lede { visibility: hidden; }
+        .list-card { width: 100%; max-width: 400px; margin: 0 auto; border-radius: 28px; overflow: hidden; border: 1px solid var(--line); background: #fff; box-shadow: 0 24px 48px -24px rgba(15,61,52,.45), 0 8px 16px -8px rgba(15,61,52,.2); }
+        .list-card img { width: 100%; height: auto; display: block; }
+        /* ---------- Flow rows v2: equal columns, centred, never hidden by default ---------- */
+        .flow { display: grid; grid-template-columns: minmax(0,1fr) 40px minmax(0,1fr) 40px minmax(0,1fr); gap: var(--s3); align-items: stretch; }
+        .flow-step { display: flex; flex-direction: column; align-items: center; align-self: stretch; gap: var(--s2); }
+        .flow-step > .step-label + * { margin-top: auto; }
+        .flow-step > :last-child { margin-bottom: auto; }
+        .flow-step > .phone { width: 100%; max-width: 280px; }
+        .flow-arrow { align-self: center; justify-self: center; margin: 0; font-size: 28px; line-height: 1; }
+        .flow-step .notif { max-width: 340px; }
+        .flow-step .notif + .notif { margin-top: 0; }
+        .maybe.la { width: 100%; max-width: 280px; margin-top: 0; }
+        .maybe.la img { width: 100%; height: auto; display: block; border-radius: 18px; box-shadow: 0 10px 24px -10px rgba(0,0,0,.5); }
+        .maybe.la.optional { margin-top: var(--s1); }
+        .flow-step .notif.overlap { margin-top: -80px; position: relative; z-index: 3; width: 94%; max-width: 262px; }
+        .flow-step .maybe.la.optional { margin-top: -72px; position: relative; z-index: 3; width: 94%; max-width: 262px; }
+        @media (max-width: 880px) {
+            .flow { grid-template-columns: minmax(0,1fr); gap: var(--s3); }
+            .flow-arrow { transform: rotate(90deg); height: 28px; }
+            .flow-step > .step-label + *, .flow-step > :last-child { margin-top: 0; margin-bottom: 0; }
+        }
+        .hero-dots { display: flex; justify-content: center; gap: 8px; margin-top: var(--s2); }
+        .hero-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--sage); opacity: .4; transition: opacity .3s, transform .3s; }
+        .hero-dots i.on { opacity: 1; transform: scale(1.25); background: var(--green); }
+        @media (prefers-reduced-motion: reduce) { .phone .stack-item { transition: none; } .hero-dots { display: none; } .phone .stack-item:not(:first-child) { display: none; } }
+
+        .fine { font-size: var(--t-sm); }
+        .final { padding-top: var(--sec); }
+        footer.site { margin-top: 0; background: transparent; }
+        header.site { background: rgba(246,247,242,.86); }
+
+        /* ---------- Mobile (375) ---------- */
+        @media (max-width: 480px) {
+            .wrap { padding: 0 var(--s3); }
+            .hero-inner { padding: var(--s5) 0 var(--s6); gap: var(--s4); }
+            .hero .lede { font-size: var(--t-body); }
+            .hero h1 { font-size: 40px; }
+            .eyebrow { font-size: 12px; padding: 6px 12px; }
+            .band { padding: var(--s4) var(--s3); border-radius: 24px; }
+            .release { padding: var(--s4) var(--s3); }
+            .nav { height: 64px; }
+            .detail { text-align: left; }
+            .foot { flex-direction: column; }
+        }
+
+        /* ---------- Green header + footer (shared) ---------- */
+        header.site { background: rgba(15,61,52,.96); border-bottom: 1px solid rgba(234,219,200,.14); backdrop-filter: saturate(140%) blur(12px); }
+        .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+        .brand .brand-q { height: 40px; width: auto; display: block; }
+        .brand .brand-word { font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-weight: 500; font-size: 28px; letter-spacing: -0.01em; line-height: 1; color: #EADBC8; }
+        header.site .nav-links a, header.site .nav a.back { color: #CFE3DA; }
+        header.site .nav-links a:hover, header.site .nav a.back:hover { color: #EADBC8; }
+        header.site .nav-links a.nav-ask { color: #EADBC8 !important; }
+        header.site .nav-ask .dot { background: #F28D7D; }
+        header.site .nav-links a.nav-cta { background: #EADBC8; color: #0F3D34 !important; }
+        header.site .nav-links a.nav-cta:hover { background: #F6EBDD; color: #0F3D34 !important; }
+        footer.site { background: #0F3D34; color: #A9CFC2; border: 0; margin: 0; padding: 64px 0 32px; text-align: left; font-size: 14px; width: 100%; }
+        footer.site .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+        footer.site .foot { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; flex-wrap: wrap; }
+        footer.site .foot .tag { max-width: 24em; margin-top: 14px; font-size: 15px; color: #CFE3DA; }
+        footer.site .foot-links { display: flex; gap: 48px; flex-wrap: wrap; }
+        footer.site .foot-col h4 { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #A9CFC2; margin-bottom: 14px; }
+        footer.site .foot-col a { display: block; margin: 0 0 10px; color: #A9CFC2; text-decoration: none; font-size: 15px; font-weight: 400; transition: color .15s; }
+        footer.site .foot-col a:hover, footer.site .foot-bottom a:hover { color: #EADBC8; }
+        footer.site .foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(234,219,200,.18); font-size: 13px; color: #A9CFC2; }
+        footer.site .foot-bottom a { color: #A9CFC2; text-decoration: none; }
+        @media (max-width: 600px) { footer.site .foot { flex-direction: column; } .brand .brand-word { font-size: 24px; } .brand .brand-q { height: 34px; } }
     </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Quimby",
+  "description": "Quimby is a free family app for iPhone where you change screen time and location rules by just asking. Nothing changes until you confirm.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "iOS",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "url": "https://askquimby.com",
+  "downloadUrl": "https://apps.apple.com/app/id6755217813"
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Quimby free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Quimby is free to download and use, and there is no subscription. Both parents can use it at no cost."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I change rules by talking to it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. In Ask Quimby you describe the rule you want in plain words, for example a screen time or location rule. Quimby shows you the change it plans to make, and nothing is saved until you confirm. You can also ask questions, such as who is where, who is over their limit and what changed today."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work when my teen is driving?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Driving Safety is for teens 13 and up: when a teen is driving, their phone locks. Driving takes priority over every other rule and every bonus."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the morning warm-up?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At bedtime, apps lock overnight. At wake time they do not unlock the second your kid wakes up: they unlock after a short warm-up in Quimby, 15 minutes by default."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can both parents manage it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Both parents can manage the same family and its rules, and it is free."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I block AI chatbots on my kid's phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. AI Controls lets you switch off AI chatbots, and you can also keep a list of apps that are always blocked."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I lock all my kids' phones at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The Lock all button on the family list locks every kid's phone with one tap, and one tap unlocks them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can apps open during lunch at school?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. School has a lunch break: you pick which apps open at lunch, and they lock again when it ends."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will I know if my kid turns off Quimby or uses a VPN?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Quimby sends you a notification when your kid turns off Quimby's Screen Time access, and when their phone starts sending its internet through a VPN or tunnel."
+      }
+    }
+  ]
+}
+    </script>
+    <!-- ANALYTICS DISABLED (pending privacy policy): <script src="assets/analytics.js" defer></script> -->
+    <script src="assets/clip-touch.js" defer></script>
 </head>
 <body>
+
+    <!-- Parallax stage: fixed, transform + opacity only. Scroll-driven CSS, JS fallback at the bottom. Static under prefers-reduced-motion. -->
+    <div class="bg-stage" aria-hidden="true">
+        <div class="bg-layer bg-family"></div>
+        <div class="bg-layer bg-map"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="1440" height="900" fill="#EEF2EA"/>
+<path d="M-20 640 C 220 560 380 700 640 610 S 1100 500 1460 560 L1460 640 C1100 590 900 700 640 700 S 220 640 -20 720 Z" fill="#CFE0DF" opacity=".8"/>
+<g fill="#DCE8D6"><ellipse cx="260" cy="200" rx="190" ry="110"/><ellipse cx="1180" cy="760" rx="220" ry="90"/><ellipse cx="1060" cy="170" rx="150" ry="80"/></g>
+<g fill="none" stroke="#FFFFFF" stroke-linecap="round">
+<path d="M-20 300 C 300 260 520 360 820 300 S 1260 220 1460 260" stroke-width="16"/>
+<path d="M120 -20 C 180 220 300 420 260 920" stroke-width="12"/>
+<path d="M700 -20 C 640 220 760 460 700 920" stroke-width="14"/>
+<path d="M1200 -20 C 1260 260 1140 520 1240 920" stroke-width="12"/>
+<path d="M-20 130 L1460 90" stroke-width="8"/><path d="M-20 470 L1460 430" stroke-width="8"/><path d="M-20 820 L1460 780" stroke-width="8"/>
+<path d="M420 -20 L400 920 M960 -20 L1000 920" stroke-width="6"/>
+</g>
+<g fill="none" stroke="#D8E0D4" stroke-width="2"><path d="M-20 200 L1460 170 M-20 380 L1460 350 M-20 560 L1460 520 M-20 700 L1460 670 M300 -20 L320 920 M540 -20 L520 920 M830 -20 L850 920 M1080 -20 L1110 920 M1330 -20 L1350 920"/></g>
+</svg></div>
+        <div class="bg-layer bg-rings"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<g fill="none" stroke="#7BAE9F"><g opacity=".5"><circle cx="1100" cy="300" r="90" stroke-width="2"/><circle cx="1100" cy="300" r="170" stroke-width="2"/><circle cx="1100" cy="300" r="260" stroke-width="2"/><circle cx="1100" cy="300" r="360" stroke-width="2"/></g>
+<g opacity=".4"><circle cx="260" cy="640" r="70" stroke-width="2"/><circle cx="260" cy="640" r="140" stroke-width="2"/><circle cx="260" cy="640" r="220" stroke-width="2"/></g></g>
+<circle cx="1100" cy="300" r="14" fill="#3A6B57" opacity=".55"/><circle cx="260" cy="640" r="12" fill="#3A6B57" opacity=".45"/>
+</svg></div>
+        <div class="bg-layer bg-warm"></div>
+    </div>
     <!-- =================== HEADER =================== -->
     <header class="site">
         <div class="wrap nav">
-            <a class="brand" href="index.html" aria-label="Clann home">
-                <img src="assets/logo-lockup.png" alt="Clann">
-            </a>
+            <a class="brand" href="index.html" aria-label="Quimby home"><img class="brand-q" src="assets/logo-q-2x.png" width="28" height="34" alt=""><span class="brand-word">Quimby</span></a>
             <nav class="nav-links">
-                <a href="#features">Features</a>
-                <a href="#usage">Usage</a>
+                <a href="#ask" class="nav-ask">Ask Quimby<span class="dot" aria-hidden="true"></span></a>
+                <a href="#faq">FAQ</a>
                 <a href="#privacy">Privacy</a>
                 <a href="videos.html">Videos</a>
                 <a href="support.html">Support</a>
-                <a class="nav-cta" href="https://apps.apple.com/us/app/clann-by-prvail/id6755217813">Get the app</a>
+                <a class="nav-cta" data-cta="get_app_nav" href="https://apps.apple.com/app/id6755217813">Get the app</a>
             </nav>
         </div>
     </header>
 
+
     <!-- =================== HERO =================== -->
     <section class="hero">
-        <div class="hero-illu" aria-hidden="true"></div>
         <div class="wrap hero-inner">
             <div class="hero-copy">
-                <span class="eyebrow">Location · Screen time · Safe driving</span>
-                <h1>Your family,<br><span class="em">connected.</span></h1>
-                <p class="lede">Clann brings everyone you love into one calm, private place — see where they are, know they got there safely, and finally see screen time clearly enough to fix it without a fight.</p>
+                <span class="eyebrow">Quimby family app &middot; Screen time &amp; location</span>
+                <h1><span class="hv-B">Family rules,<br><span class="em">just ask.</span></span><span class="hv-A">Your family,<br><span class="em">found.</span></span></h1>
+                <p class="lede"><span class="hv-B">Quimby is the free family app where you change screen time and location rules by just asking. Nothing changes until you confirm.</span><span class="hv-A">Location, screen time and peace of mind, in one app you can just ask.</span></p>
+                <div class="typed-ask" aria-label="Example ask: Give Brady 30 more minutes of games">
+                    <span class="typed-label">Try asking</span>
+                    <span class="typed-box"><span class="typed-text" data-asks='[&quot;Give Brady 30 more minutes of games&quot;, &quot;Where is everyone?&quot;, &quot;No phones at dinner on school nights&quot;, &quot;Turn on bedtime for Sam at 9&quot;]'>Give Brady 30 more minutes of games</span><i class="caret" aria-hidden="true"></i></span>
+                </div>
                 <div class="hero-actions">
-                    <a class="btn btn-primary" href="https://apps.apple.com/us/app/clann-by-prvail/id6755217813">
+                    <a class="btn btn-primary" data-cta="appstore_hero" href="https://apps.apple.com/app/id6755217813">
                         <svg class="apple" viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-                        <span>
-                            <small>Download on the</small>
-                            <span class="store-txt">App Store</span>
-                        </span>
+                        <span><small>Download on the</small><span class="store-txt">App Store</span></span>
                     </a>
-                    <a class="btn btn-ghost" href="#features">See how it works</a>
+                    <a class="btn btn-ghost" data-cta="see_how" href="#ask">See how it works</a>
                 </div>
                 <p class="hero-note">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5l-9-4z"/></svg>
-                    Built for iPhone · Private by design · No ads, ever
+                    Built for iPhone &middot; Free &middot; Private by design &middot; No ads
                 </p>
             </div>
             <div class="device-col">
-                <div class="device">
-                    <div class="notch"></div>
-                    <div class="screen">
-                        <div class="statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679; &#9678;</span></div>
-                        <img class="shot" src="assets/screenshots/hero-usage.jpg" alt="Clann's Usage tab: Brady's screen time today — 2 hours, 30 pickups, Social limit reached, top apps, and a See full day button" width="764" height="1590">
+                <div class="hero-phones">
+                    <div class="side-phone sl" aria-hidden="true"><img src="assets/hero/family-map-dark.jpg" alt="" width="552" height="1200" loading="lazy" decoding="async"></div>
+                    <div class="side-phone sr" aria-hidden="true"><img src="assets/hero/day-dark.jpg" alt="" width="552" height="1200" loading="lazy" decoding="async"></div>
+                    <div class="phone lg hero-stack">
+                        <video class="clip stack-item" muted playsinline preload="none" poster="assets/screenshots/story/ask.jpg" data-clip="assets/clips/01-ask-plan" aria-label="Quimby proposing a plan card in Ask Quimby"></video>
+                        <video class="clip stack-item" muted playsinline preload="none" poster="assets/screenshots/story/day.jpg" data-clip="assets/clips/02-day" aria-label="Quimby Day view timeline"></video>
+                        <video class="clip stack-item" muted playsinline preload="none" poster="assets/clips/05-family.jpg" data-clip="assets/clips/05-family" aria-label="Quimby family map"></video>
                     </div>
+                    <div class="hero-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- =================== FEATURES GRID =================== -->
-    <section id="features">
+    <section id="ask" class="ask-band">
         <div class="wrap">
-            <div class="sec-head">
-                <div class="kicker">One app, whole family</div>
-                <h2>Everything that keeps them close</h2>
-                <p>Location, screen time, and safety in a single warm, uncomplicated app — no separate logins, no clutter.</p>
-            </div>
-            <div class="features four">
-                <div class="fcard">
-                    <div class="tile"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-11a7 7 0 1114 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
-                    <h3>Live family map</h3>
-                    <p>Everyone on one live map — where they are, how much battery they have left, and whether their phone is locked or limited.</p>
+            <div class="ask-grid">
+                <div class="ask-copy">
+                    <div class="kicker">Ask Quimby</div>
+                    <h2>Just ask Quimby.</h2>
+                    <p class="d-lede">Change a rule in plain words, or ask anything about your family. Quimby shows you what it plans to do, and nothing is saved until you confirm.</p>
+                    <ul class="ask-list"><li><div class="bubble">Where is everyone?</div><p>Answers from your family&rsquo;s phones: who&rsquo;s where, right now.</p></li><li><div class="bubble">Give Brady 30 more minutes of games</div><p>Proposes the change, with the time you asked for.</p></li><li><div class="bubble">No phones at dinner on school nights</div><p>Proposes a rule for you to look over and adjust.</p></li><li><div class="bubble">Turn on bedtime for Sam at 9</div><p>Shows the bedtime it would set. Nothing changes until you confirm.</p></li></ul>
                 </div>
-                <div class="fcard">
-                    <div class="tile"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div>
-                    <h3>Places &amp; arrival alerts</h3>
-                    <p>Save home, school, practice, grandma's. Get a gentle heads-up the moment someone arrives or leaves.</p>
-                </div>
-                <div class="fcard">
-                    <div class="tile"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M6 17V11"/><path d="M11 17V6"/><path d="M16 17v-4"/></svg></div>
-                    <h3>Screen time you can see</h3>
-                    <p>Today and this week, for every kid — time on screen, the apps behind it, and how it stacks up against their limits.</p>
-                </div>
-                <div class="fcard">
-                    <div class="tile"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 109 9"/><path d="M12 7v5l3 2"/></svg></div>
-                    <h3>Limits, bedtime &amp; school hours</h3>
-                    <p>App and category budgets, a sleep block, and school hours that quiet the phone where and when they should.</p>
-                </div>
-                <div class="fcard">
-                    <div class="tile"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div>
-                    <h3>Bonus time &amp; lock, in a tap</h3>
-                    <p>Add 15, 30, or 60 minutes to one app or category, approve a request from the notification, or lock every phone at once.</p>
-                </div>
-                <div class="fcard">
-                    <div class="tile"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 8v4M12 15h.01"/></svg></div>
-                    <h3>A block screen that explains itself</h3>
-                    <p>Kids see why an app is paused and when it comes back — and can ask for more time right from the block screen.</p>
-                </div>
-                <div class="fcard">
-                    <div class="tile"><svg viewBox="0 0 24 24"><path d="M5 16l1.5-5A3 3 0 019.4 9h5.2a3 3 0 012.9 2L19 16"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="19.5" r="1.5"/><circle cx="16.5" cy="19.5" r="1.5"/></svg></div>
-                    <h3>Trips, live and replayed</h3>
-                    <p>Live speed and altitude while they're moving, then a replay of any trip — route, speed, and every stop, exactly as it happened.</p>
-                </div>
-                <div class="fcard">
-                    <div class="tile"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div>
-                    <h3>Find &amp; navigate to them</h3>
-                    <p>Precision Find walks you the last few feet to their phone. Turn-by-turn directions follow a family member as they move.</p>
-                </div>
-            </div>
-
-            <div class="release" id="whats-new">
-                <div>
-                    <div class="ver">What's new · Clann 2.0.3</div>
-                    <h3>The Usage update</h3>
-                    <p>The biggest change since Clann launched: a Usage tab that shows the whole family's screen time clearly, plus calmer, clearer controls for kids and parents alike.</p>
-                </div>
-                <ul>
-                    <li><div><b>A Usage tab for the whole family</b><span>Today and this week for every kid — time, top apps, pickups, and the nearest limit.</span></div></li>
-                    <li><div><b>Bonus time for one app or category</b><span>Give 15, 30, or 60 minutes to just the thing they asked for, right from Usage.</span></div></li>
-                    <li><div><b>Block screens that say why — and until when</b><span>Kids see which rule paused an app and when it comes back, so nobody has to guess.</span></div></li>
-                    <li><div><b>Lock and unlock you can see land</b><span>When you lock a phone, Clann confirms it took — on the map, on the roster, and in the Day card.</span></div></li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- =================== DETAIL: LOCATION =================== -->
-    <section style="padding-top: 24px;">
-        <div class="wrap detail">
-            <div class="detail-copy">
-                <div class="kicker">See everyone at a glance</div>
-                <h2>One map for the people you love</h2>
-                <p class="d-lede">Clann puts your whole family on a single, always-current map. Glance once and you'll know who's home, who's on the move, who might need a charger soon — and whose phone is locked or limited right now.</p>
-                <ul class="checks">
-                    <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Real-time positions</b> <span class="sub">— everyone's latest location, right where you'd expect it.</span></span></li>
-                    <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Battery at a glance</b> <span class="sub">— spot a low phone before it goes dark.</span></span></li>
-                    <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Screen-time status on the roster</b> <span class="sub">— locked, limited, or free, without opening anything.</span></span></li>
-                    <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Sharing on your terms</b> <span class="sub">— every member controls their own visibility.</span></span></li>
-                </ul>
-            </div>
-            <div class="detail-media">
-                <div class="media-card photo">
-                    <img src="assets/screenshots/card-map-family.jpg" alt="Clann's family map over Coeur d'Alene with Carson's pin, and the Family roster below it: Brady, Carson, and Graeme with their nearest place, last update, battery, and a Lock all button" width="900" height="1312" loading="lazy">
+                <div class="ask-phones">
+                    <figure><div class="phone"><video class="clip" muted playsinline preload="none" poster="assets/clips/01-ask-plan.jpg" data-clip="assets/clips/01-ask-plan" aria-label="Ask Quimby proposes a plan for two kids with School and Bedtime rules and a Set this up button"></video></div><figcaption>Quimby proposes. You confirm.</figcaption></figure>
+                    <figure><div class="phone"><img src="assets/screenshots/story/requests-still.jpg" alt="Ask Quimby listing two waiting requests with Approve buttons" width="600" height="1304" loading="lazy" decoding="async"></div><figcaption>Your kids&rsquo; requests, in the same chat.</figcaption></figure>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- =================== DETAIL: USAGE =================== -->
-    <section id="usage">
+    <section id="bedtime">
+        <div class="wrap detail flow-wrap">
+            <div class="detail-copy flow-copy">
+                <div class="kicker">Mornings</div>
+                <h2>Bedtime that ends gently</h2>
+                <p class="d-lede">Apps lock overnight. At wake time they don&rsquo;t unlock the second your kid wakes up: they unlock after a short warm-up in Quimby, 15 minutes by default.</p>
+                <ul class="checks"><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Locked overnight</b> <span class="sub">&mdash; the bedtime rule holds while everyone sleeps.</span></span></li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>A short warm-up first</b> <span class="sub">&mdash; 15 minutes by default, so mornings start in Quimby, not in a feed.</span></span></li></ul>
+                
+            </div>
+            <div class="flow"><div class="flow-step reveal" style="--d:0ms"><div class="step-label"><i>1</i>You set it</div><div class="phone top"><video class="clip" muted playsinline preload="none" poster="assets/screenshots/story/bedtime.jpg" data-clip="assets/clips/04-bedtime" aria-label="Quimby Edit Sleep screen with the 15 minute morning warm-up selected"></video></div></div><div class="flow-arrow" aria-hidden="true">&rarr;</div><div class="flow-step reveal" style="--d:140ms"><div class="step-label"><i>2</i>You're told</div><div class="notif reveal"><div class="n-ico"><img src="assets/logo-q-2x.png" width="28" height="34" alt=""></div><div class="n-txt"><div class="n-head"><span>Quimby</span><span>now</span></div><b>Brady started morning warm-up</b><p>Brady is in Quimby completing a 15-minute warm-up before apps unlock.</p></div></div><div class="notif reveal"><div class="n-ico"><img src="assets/logo-q-2x.png" width="28" height="34" alt=""></div><div class="n-txt"><div class="n-head"><span>Quimby</span><span>now</span></div><b>Brady finished morning warm-up</b><p>Brady finished the morning warm-up; screen time limits should be back to normal.</p></div></div></div><div class="flow-arrow" aria-hidden="true">&rarr;</div><div class="flow-step reveal" style="--d:280ms"><div class="step-label"><i>3</i>They see</div><div class="phone"><div class="maybe tk" style="aspect-ratio:600 / 1304"><img class="pri" src="assets/screenshots/story/takeover-warmup.png" alt="Brady&rsquo;s phone after bedtime, showing the morning warm-up in Quimby" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('nf')"><img class="fb" src="assets/screenshots/story/bedtime.jpg" alt="Brady&rsquo;s phone after bedtime, showing the morning warm-up in Quimby" width="600" height="1304" loading="lazy" decoding="async"></div></div><div class="notif reveal overlap"><div class="n-ico"><img src="assets/logo-q-2x.png" width="28" height="34" alt=""></div><div class="n-txt"><div class="n-head"><span>Quimby</span><span>now</span></div><b>Good morning — warm-up time</b><p>Bedtime is over. Open Quimby to start your 15-minute warm-up and unlock your apps.</p></div></div><div class="maybe la optional"><img class="pri" src="assets/screenshots/story/la-warmup.png" alt="Lock-screen warm-up countdown on Brady&rsquo;s phone" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('nf')"></div></div></div>
+        </div>
+    </section>
+
+    <section id="driving">
+        <div class="wrap detail flow-wrap">
+            <div class="detail-copy flow-copy">
+                <div class="kicker">Driving Safety</div>
+                <h2>Phones lock when they drive</h2>
+                <p class="d-lede">Driving Safety is for teens 13 and up. When a teen is driving, their phone locks. Driving takes priority over every rule and every bonus.</p>
+                <ul class="checks"><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>For teens 13+</b> <span class="sub">&mdash; made for new drivers.</span></span></li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Driving comes first</b> <span class="sub">&mdash; over every rule and every bonus time you&rsquo;ve granted.</span></span></li></ul>
+                
+            </div>
+            <div class="flow"><div class="flow-step reveal" style="--d:0ms"><div class="step-label"><i>1</i>You set it</div><div class="phone"><img src="assets/screenshots/story/driving.jpg" alt="Quimby Driving Safety settings, with the Stepped option selected" width="600" height="1304" loading="lazy" decoding="async"></div></div><div class="flow-arrow" aria-hidden="true">&rarr;</div><div class="flow-step reveal" style="--d:140ms"><div class="step-label"><i>2</i>You're told</div><div class="notif reveal"><div class="n-ico"><img src="assets/logo-q-2x.png" width="28" height="34" alt=""></div><div class="n-txt"><div class="n-head"><span>Quimby</span><span>now</span></div><b>Driving detected</b><p>Brady started driving. Quimby is pausing distracting apps for the trip.</p></div></div><div class="notif reveal"><div class="n-ico"><img src="assets/logo-q-2x.png" width="28" height="34" alt=""></div><div class="n-txt"><div class="n-head"><span>Quimby</span><span>now</span></div><b>Driving speed alert</b><p>Brady hit 78 mph while driving.</p></div></div></div><div class="flow-arrow" aria-hidden="true">&rarr;</div><div class="flow-step reveal" style="--d:280ms"><div class="step-label"><i>3</i>They see</div><div class="phone"><div class="maybe tk" style="aspect-ratio:600 / 1304"><img class="pri" src="assets/screenshots/story/takeover-driving.png" alt="Brady&rsquo;s phone while driving, with distracting apps paused" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('nf')"><img class="fb" src="assets/screenshots/story/driving.jpg" alt="Brady&rsquo;s phone while driving, with distracting apps paused" width="600" height="1304" loading="lazy" decoding="async"></div></div><div class="maybe la optional"><img class="pri" src="assets/screenshots/story/la-driving-card.png" alt="Lock-screen driving Live Activity on Brady&rsquo;s phone" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('nf')"></div></div></div>
+        </div>
+    </section>
+
+    <section id="driveto">
         <div class="wrap detail rev">
             <div class="detail-copy">
-                <div class="kicker">New · Usage</div>
-                <h2>Screen time you can actually see</h2>
-                <p class="d-lede">Every kid's day at a glance, and every week in perspective. Clann shows the time, the apps behind it, and whether it's rising or falling — so the conversation starts with facts instead of guesses.</p>
-                <ul class="checks">
-                    <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Today, per kid</b> <span class="sub">— total time, pickups, longest session, top apps, and the nearest limit.</span></span></li>
-                    <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Hour by hour</b> <span class="sub">— across school, free time, and sleep, with what stayed blocked.</span></span></li>
-                    <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>The whole week</b> <span class="sub">— when they're on the phone, compared to their usual, rising or falling.</span></span></li>
-                </ul>
-                <div class="media-card photo light mini">
-                    <img src="assets/screenshots/card-week.jpg" alt="Week heatmap of when Brady is on the phone, hour by hour, Tuesday through Monday" width="900" height="419" loading="lazy">
-                </div>
+                <div class="kicker">Find each other</div>
+                <h2>On the way. Then right to them</h2>
+                <p class="d-lede">Drive To hands directions to Apple Maps or Google Maps, and your kid sees a live &ldquo;on my way&rdquo; card with your arrival time. When you&rsquo;re close, Precision Find walks you the last few feet.</p>
+                <ul class="checks"><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Drive To</b> <span class="sub">&mdash; directions open in Apple or Google Maps; your kid sees you coming, with your arrival time.</span></span></li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Precision Find</b> <span class="sub">&mdash; the last few feet, on screen.</span></span></li></ul>
+                <p class="fine">The exact-distance arrow in Precision Find needs newer iPhones on both ends.</p>
             </div>
-            <div class="detail-media" style="display:flex; justify-content:center;">
-                <div class="shot-frame" style="width: 300px; max-width: 82vw;">
-                    <img src="assets/screenshots/detail-usage.jpg" alt="Brady's full day in Clann: 2 hours today, 1 hour 13 minutes more than usual, an hour-by-hour chart across school, free time, and sleep, and category limits" width="764" height="1590" loading="lazy">
-                </div>
+            <div class="detail-media">
+                <div class="panel-card"><img src="assets/screenshots/story/driveto.jpg" alt="Quimby live on-my-way card with arrival time, and Precision Find showing 20 feet, getting warmer" width="700" height="802" loading="lazy" decoding="async"></div>
+                <div class="maybe la optional"><img class="pri" src="assets/screenshots/story/la-drive-to-you-card.png" alt="Lock-screen &ldquo;on the way&rdquo; card on your kid&rsquo;s phone" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('nf')"> </div>
             </div>
         </div>
     </section>
 
-    <!-- =================== DETAIL: SCREEN TIME CONTROLS =================== -->
-    <section>
+    <section id="places">
         <div class="wrap detail">
             <div class="detail-copy">
-                <div class="kicker">Healthy screen time, together</div>
-                <h2>Balance without the battles</h2>
-                <p class="d-lede">Set the rules once and Clann helps them hold — app and category budgets, a sleep block, school hours, and a calm block screen that tells your kid why and for how long. When they ask for more, you decide with a single tap.</p>
-                <ul class="checks">
-                    <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>App &amp; category limits</b> <span class="sub">— daily budgets for Social, Games, Entertainment, or one specific app.</span></span></li>
-                    <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Bedtime &amp; school hours</b> <span class="sub">— quiet hours that wind the phone down automatically, at home or at school.</span></span></li>
-                    <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Bonus time, scoped</b> <span class="sub">— unlock just the app or category they asked for, not the whole phone.</span></span></li>
-                    <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Lock all, one tap</b> <span class="sub">— dinner, homework, or bedtime for every kid's phone at once, and you see it land.</span></span></li>
-                </ul>
+                <div class="kicker">Places</div>
+                <h2>Rules that know where they are</h2>
+                <p class="d-lede">School mode starts at school. Rules follow the place your kid is actually in, so they apply when they should and step aside when they shouldn&rsquo;t.</p>
+                <ul class="checks"><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>School mode at school</b> <span class="sub">&mdash; it starts when your child is at school.</span></span></li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Saved places</b> <span class="sub">&mdash; home, school and the places that matter to your family.</span></span></li></ul>
+                
             </div>
             <div class="detail-media">
-                <div class="media-card">
-                    <div class="inner-img">
-                        <img src="assets/screenshots/card-bonus.jpg" alt="Give bonus time in Clann: pick +15m, +30m, or +60m, then the app or category it applies to, or Lock now" width="708" height="300" loading="lazy">
-                    </div>
-                    <div class="ui-row">
-                        <div class="ui-ico coral"><svg viewBox="0 0 24 24"><path d="M12 8v5M12 16h.01"/><circle cx="12" cy="12" r="9"/></svg></div>
-                        <div class="ui-txt"><b>Carson asked for 15 more min</b><span>Instagram · just now</span></div>
-                        <span class="ui-pill">Approve</span>
-                    </div>
-                    <div class="ui-row">
-                        <div class="ui-ico lilac"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 109 9"/><path d="M12 7v5l3 2"/></svg></div>
-                        <div class="ui-txt"><b>Sleep block</b><span>Winds down at 10:30 PM · back at 6:00 AM</span></div>
-                        <span class="ui-pill">On</span>
-                    </div>
-                </div>
+                <div class="phone"><img src="assets/screenshots/story/places.jpg" alt="Quimby family map with a child&rsquo;s card showing where they are" width="600" height="1304" loading="lazy" decoding="async"></div>
             </div>
         </div>
     </section>
 
-    <!-- =================== DETAIL: ON THE ROAD =================== -->
-    <section>
+    <section id="day">
         <div class="wrap detail rev">
             <div class="detail-copy">
-                <div class="kicker">Peace of mind on the road</div>
-                <h2>Not just where. How.</h2>
-                <p class="d-lede">For the newest drivers and the farthest trips, Clann quietly keeps watch — live speed and altitude while they're moving, an arrival note when they're safe, and a replay of the whole trip you can talk through together.</p>
-                <ul class="checks">
-                    <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Live telemetry</b> <span class="sub">— speed, altitude, and battery, plus one tap to know the moment they leave.</span></span></li>
-                    <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Rewind any trip</b> <span class="sub">— route, speed, and every stop, played back exactly as it happened.</span></span></li>
-                    <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Even at 35,000 feet</b> <span class="sub">— in the car, on the water, in the air, Clann keeps up.</span></span></li>
-                    <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Find them, then drive to them</b> <span class="sub">— Precision Find for the last few feet, turn-by-turn to a family member on the move.</span></span></li>
-                </ul>
+                <div class="kicker">The Day view</div>
+                <h2>Every kid&rsquo;s day, one plan</h2>
+                <p class="d-lede">Modes and the Day view put school, sleep and free time on one timeline for each child, instead of a list of separate rules.</p>
+                <ul class="checks"><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>One timeline per kid</b> <span class="sub">&mdash; see the whole day in one place.</span></span></li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Modes that fit the day</b> <span class="sub">&mdash; switch what applies, then get back to your day.</span></span></li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>A lunch break at school</b> <span class="sub">&mdash; pick which apps open at lunch, and they lock again when it ends.</span></span></li></ul>
+                
             </div>
             <div class="detail-media">
-                <div class="media-card photo">
-                    <img src="assets/screenshots/card-telemetry.jpg" alt="Live Telemetry card in Clann showing speed, altitude, and battery, updated a minute ago" width="900" height="256" loading="lazy">
-                </div>
-                <div class="media-card photo">
-                    <img src="assets/screenshots/card-replay.jpg" alt="Trip replay stats in Clann: speed, altitude, GPS accuracy and heading at 1:13 PM; 41 minutes, 27 miles, 39 mph average, 79 mph max" width="900" height="362" loading="lazy">
-                </div>
+                <div class="phone"><video class="clip" muted playsinline preload="none" poster="assets/screenshots/story/day.jpg" data-clip="assets/clips/02-day" aria-label="Quimby Day view: school, sleep and free time on one timeline"></video></div>
+                <div class="phone" style="margin-top:var(--s3)"><img src="assets/screenshots/story/school-break.jpg" alt="Quimby School settings: a Lunch break from 12:00 to 12:30 that opens Games" width="600" height="1304" loading="lazy" decoding="async"></div>
             </div>
         </div>
     </section>
 
-    <!-- =================== PRIVACY BAND =================== -->
+    <section id="requests">
+        <div class="wrap detail">
+            <div class="detail-copy">
+                <div class="kicker">Requests</div>
+                <h2>They ask. You decide</h2>
+                <p class="d-lede">Kids can request more time from the block screen. You get a notification and can approve it right from there.</p>
+                <ul class="checks"><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Kids ask in the app</b> <span class="sub">&mdash; no arguing at the door.</span></span></li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Approve from the notification</b> <span class="sub">&mdash; you stay in charge.</span></span></li></ul>
+                
+            </div>
+            <div class="detail-media">
+                <div class="phone"><img src="assets/screenshots/story/requests-still.jpg" alt="Ask Quimby listing two waiting requests with Approve buttons" width="600" height="1304" loading="lazy" decoding="async"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="lockall">
+        <div class="wrap detail rev">
+            <div class="detail-copy">
+                <div class="kicker">Lock all</div>
+                <h2>Dinner time? Lock every phone in one tap.</h2>
+                <p class="d-lede">One tap locks every kid&rsquo;s phone. One tap unlocks them.</p>
+                <ul class="checks"><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Lock all</b> <span class="sub">&mdash; on the family list, for every child at once.</span></span></li></ul>
+            </div>
+            <div class="detail-media">
+                <div class="list-card"><img src="assets/screenshots/story/lock-all.jpg" alt="Quimby family list with the Lock all button at the top" width="767" height="661" loading="lazy" decoding="async"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ai">
+        <div class="wrap detail rev">
+            <div class="detail-copy">
+                <div class="kicker">AI Controls</div>
+                <h2>Some apps stay off. Even AI</h2>
+                <p class="d-lede">Keep a list of apps that are always blocked. AI Controls switches off AI chatbots on your kid&rsquo;s phone.</p>
+                <ul class="checks"><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Always-blocked list</b> <span class="sub">&mdash; apps that stay off, whatever the schedule says.</span></span></li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>AI Controls</b> <span class="sub">&mdash; turn off AI chatbots for your kids.</span></span></li></ul>
+                
+            </div>
+            <div class="detail-media">
+                <div class="phone"><img src="assets/screenshots/story/ai-controls.jpg" alt="Quimby AI Tool Enforcement screen with Block AI apps and sites switched on" width="600" height="1304" loading="lazy" decoding="async"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tamper">
+        <div class="wrap detail flow-wrap">
+            <div class="detail-copy flow-copy">
+                <div class="kicker">Heads-up</div>
+                <h2>You&rsquo;ll know if they try to get around it.</h2>
+                <p class="d-lede">Quimby tells you when something on their phone changes the rules, so nothing quietly stops working.</p>
+            </div>
+            <div class="flow tamper-flow" style="display:flex;flex-direction:column;align-items:center;gap:var(--s2)"><div class="notif reveal"><div class="n-ico"><img src="assets/logo-q-2x.png" width="28" height="34" alt=""></div><div class="n-txt"><div class="n-head"><span>Quimby</span><span>now</span></div><b>A VPN is active on Carson&rsquo;s phone</b><p>Carson&rsquo;s phone is sending its internet through a VPN or tunnel right now. Quimby&rsquo;s app limits and web rules still apply on the phone itself.</p></div></div><div class="notif reveal"><div class="n-ico"><img src="assets/logo-q-2x.png" width="28" height="34" alt=""></div><div class="n-txt"><div class="n-head"><span>Quimby</span><span>now</span></div><b>Screen Time turned off</b><p>Carson disabled Quimby&rsquo;s Screen Time access. Modes, Bedtime, and locks won&rsquo;t work until it&rsquo;s re-enabled.</p></div></div></div>
+        </div>
+    </section>
+
+    <section id="family">
+        <div class="wrap detail">
+            <div class="detail-copy">
+                <div class="kicker">Everyone</div>
+                <h2>Your whole family, at a glance. Both parents. Free.</h2>
+                <p class="d-lede">See your family on a live map. Both parents can manage the same rules, and Quimby is free: there is no subscription.</p>
+                <ul class="checks"><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Live family map</b> <span class="sub">&mdash; where everyone is, in real time.</span></span></li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Both parents</b> <span class="sub">&mdash; shared control for the grown-ups.</span></span></li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Free</b> <span class="sub">&mdash; no subscription.</span></span></li></ul>
+                <p class="lock-line"><b>Follow a trip from your lock screen:</b> speed, distance and when they&rsquo;ll be there.</p>
+            </div>
+            <div class="detail-media">
+                <div class="float-wrap"><div class="phone"><img src="assets/screenshots/story/family-map.jpg" alt="Quimby family map showing everyone on one live map" width="600" height="1304" loading="lazy" decoding="async"></div>
+                <figure class="float-card"><img src="assets/screenshots/story/la-trip.png" alt="Lock-screen trip card: Carson on the way, 27 mph, 37 mph max, 2.9 miles and about 5 minutes from you" width="1085" height="440" loading="lazy" decoding="async"><figcaption>On your lock screen</figcaption></figure>
+            </div>
+            </div>
+        </div>
+    </section>
     <section id="privacy">
         <div class="wrap">
             <div class="band">
                 <h2>Private by design, always</h2>
-                <p>Clann exists to bring your family closer — not to sell what it learns. Your family's data stays within your family. No advertising, no data brokers, no cross-app tracking — and we never sell your data. Screen-time detail comes from Apple's Family Controls and stays on your family's devices.</p>
+                <p>Quimby exists to bring your family closer — not to sell what it learns. Your family's data is used only to run Quimby for your family. No advertising, no data brokers, no cross-app tracking — and we never sell your data. Screen-time detail comes from Apple's Family Controls and stays on your family's devices.</p>
                 <div class="pill-row">
                     <span class="p-pill"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9.4-8 11-4.5-1.6-8-6-8-11V5l8-3z"/></svg>Encrypted in transit</span>
                     <span class="p-pill"><svg viewBox="0 0 24 24"><path d="M18 8V6a6 6 0 10-12 0v2"/><rect x="4" y="8" width="16" height="12" rx="2"/></svg>You control sharing</span>
@@ -546,29 +923,22 @@
         </div>
     </section>
 
-    <!-- =================== SCREENSHOTS =================== -->
-    <section id="gallery">
-        <div class="wrap">
+    <!-- =================== FAQ =================== -->
+    <section id="faq">
+        <div class="wrap faq-wrap">
             <div class="sec-head">
-                <div class="kicker">Take a closer look</div>
-                <h2>Calm, clear, and made for families</h2>
-                <p>The same screens you'll find on the App Store — straight from the app, as of Clann 2.0.3.</p>
+                <div class="kicker">Questions</div>
+                <h2>Questions about the Quimby family app</h2>
             </div>
-        </div>
-        <div class="gallery-wrap">
-            <div class="gallery" aria-label="Clann app screenshots">
-                <figure><img src="assets/screenshots/panels/01-family-map.jpg" alt="Your whole family, at a glance — everyone on one live map with location, battery, and screen time" width="645" height="1398" loading="lazy"><figcaption>Your whole family, at a glance</figcaption></figure>
-                <figure><img src="assets/screenshots/panels/02-usage-today.jpg" alt="Screen time you can actually see — every kid's day at a glance" width="645" height="1398" loading="lazy"><figcaption>Screen time you can actually see</figcaption></figure>
-                <figure><img src="assets/screenshots/panels/03-usage-detail.jpg" alt="Know what's behind the number — hour by hour across school, free time, and sleep" width="645" height="1398" loading="lazy"><figcaption>Know what's behind the number</figcaption></figure>
-                <figure><img src="assets/screenshots/panels/04-usage-apps-bonus.jpg" alt="Every app, one fair fix — see where the time went, then add bonus minutes or lock the phone" width="645" height="1398" loading="lazy"><figcaption>Every app. One fair fix.</figcaption></figure>
-                <figure><img src="assets/screenshots/panels/05-usage-week.jpg" alt="See the week take shape — when they're on the phone and how it compares to their usual" width="645" height="1398" loading="lazy"><figcaption>See the week take shape</figcaption></figure>
-                <figure><img src="assets/screenshots/panels/06-live-telemetry.jpg" alt="Not just where, how — live speed, altitude, and battery" width="645" height="1398" loading="lazy"><figcaption>Not just where. How.</figcaption></figure>
-                <figure><img src="assets/screenshots/panels/07-trip-replay.jpg" alt="Rewind any trip — route, speed, and every stop played back" width="645" height="1398" loading="lazy"><figcaption>Rewind any trip</figcaption></figure>
-                <figure><img src="assets/screenshots/panels/08-flight-tracking.jpg" alt="Even at 35,000 feet — Clann keeps up in the car, on the water, in the air" width="645" height="1398" loading="lazy"><figcaption>Even at 35,000 feet</figcaption></figure>
-                <figure><img src="assets/screenshots/panels/09-precision-find.jpg" alt="Find them in a crowd — Precision Find walks you the last few feet" width="645" height="1398" loading="lazy"><figcaption>Find them in a crowd</figcaption></figure>
-                <figure><img src="assets/screenshots/panels/10-navigate.jpg" alt="Turn-by-turn, to them — navigate to a family member on the move" width="645" height="1398" loading="lazy"><figcaption>Turn-by-turn, to them</figcaption></figure>
-            </div>
-            <p class="gallery-hint">Swipe or scroll to see more →</p>
+            <details class="faq"><summary>Is Quimby free?<span class="chev" aria-hidden="true">+</span></summary><div class="ans">Yes. Quimby is free to download and use, and there is no subscription. Both parents can use it at no cost.</div></details>
+            <details class="faq"><summary>Can I change rules by talking to it?<span class="chev" aria-hidden="true">+</span></summary><div class="ans">Yes. In Ask Quimby you describe the rule you want in plain words, for example a screen time or location rule. Quimby shows you the change it plans to make, and nothing is saved until you confirm. You can also ask questions, such as who is where, who is over their limit and what changed today.</div></details>
+            <details class="faq"><summary>Does it work when my teen is driving?<span class="chev" aria-hidden="true">+</span></summary><div class="ans">Yes. Driving Safety is for teens 13 and up: when a teen is driving, their phone locks. Driving takes priority over every other rule and every bonus.</div></details>
+            <details class="faq"><summary>What is the morning warm-up?<span class="chev" aria-hidden="true">+</span></summary><div class="ans">At bedtime, apps lock overnight. At wake time they do not unlock the second your kid wakes up: they unlock after a short warm-up in Quimby, 15 minutes by default.</div></details>
+            <details class="faq"><summary>Can both parents manage it?<span class="chev" aria-hidden="true">+</span></summary><div class="ans">Yes. Both parents can manage the same family and its rules, and it is free.</div></details>
+            <details class="faq"><summary>Can I block AI chatbots on my kid's phone?<span class="chev" aria-hidden="true">+</span></summary><div class="ans">Yes. AI Controls lets you switch off AI chatbots, and you can also keep a list of apps that are always blocked.</div></details>
+            <details class="faq"><summary>Can I lock all my kids&#39; phones at once?<span class="chev" aria-hidden="true">+</span></summary><div class="ans">Yes. The Lock all button on the family list locks every kid&#39;s phone with one tap, and one tap unlocks them.</div></details>
+            <details class="faq"><summary>Can apps open during lunch at school?<span class="chev" aria-hidden="true">+</span></summary><div class="ans">Yes. School has a lunch break: you pick which apps open at lunch, and they lock again when it ends.</div></details>
+            <details class="faq"><summary>Will I know if my kid turns off Quimby or uses a VPN?<span class="chev" aria-hidden="true">+</span></summary><div class="ans">Yes. Quimby sends you a notification when your kid turns off Quimby's Screen Time access, and when their phone starts sending its internet through a VPN or tunnel.</div></details>
         </div>
     </section>
 
@@ -577,7 +947,7 @@
         <div class="wrap">
             <h2>Bring your family a little closer.</h2>
             <p>Set it up in minutes. Feel the difference the first time someone gets home safe and you already knew.</p>
-            <a class="btn btn-primary" href="https://apps.apple.com/us/app/clann-by-prvail/id6755217813" style="font-size:17px; padding:16px 28px;">
+            <a class="btn btn-primary" data-cta="appstore_final" href="https://apps.apple.com/app/id6755217813">
                 <svg class="apple" viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
                 <span><small>Download on the</small><span class="store-txt">App Store</span></span>
             </a>
@@ -589,33 +959,153 @@
         <div class="wrap">
             <div class="foot">
                 <div>
-                    <img src="assets/logo-lockup.png" alt="Clann">
-                    <p class="tag">Your family, connected. A calm, private home for location, screen time, and everyday peace of mind.</p>
+                    <a class="brand" href="index.html" aria-label="Quimby home"><img class="brand-q" src="assets/logo-q-2x.png" width="28" height="34" alt=""><span class="brand-word">Quimby</span></a>
+                    <p class="tag">Family rules, just ask. Location, screen time and peace of mind for the whole family.</p>
                 </div>
                 <div class="foot-links">
                     <div class="foot-col">
                         <h4>Product</h4>
-                        <a href="#features">Features</a>
-                        <a href="#usage">Usage</a>
-                        <a href="#whats-new">What's new</a>
-                        <a href="#privacy">Privacy</a>
+                        <a href="index.html#ask">Ask Quimby</a>
+                        <a href="index.html#faq">FAQ</a>
+                        <a href="index.html#privacy">Privacy</a>
                         <a href="videos.html">Setup videos</a>
-                        <a href="https://apps.apple.com/us/app/clann-by-prvail/id6755217813">Download</a>
+                        <a data-cta="appstore_footer" href="https://apps.apple.com/app/id6755217813">Download</a>
                     </div>
                     <div class="foot-col">
                         <h4>Company</h4>
                         <a href="support.html">Support</a>
                         <a href="privacy.html">Privacy Policy</a>
                         <a href="terms.html">Terms of Service</a>
-                        <a href="mailto:support@prvail.ai">Contact</a>
+                        <a href="mailto:support@askquimby.com">Contact</a>
                     </div>
                 </div>
             </div>
             <div class="foot-bottom">
-                <span>© 2026 Clann. All rights reserved.</span>
-                <span>Made for families · <a href="mailto:support@prvail.ai" style="color:var(--green); text-decoration:none;">support@prvail.ai</a></span>
+                <span>&copy; 2026 Quimby. All rights reserved.</span>
+                <span>Made for families &middot; <a href="mailto:support@askquimby.com">support@askquimby.com</a></span>
             </div>
         </div>
     </footer>
+
+    <script>
+    (function () {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        /* ---- 1. Background parallax fallback (browsers without scroll-driven animations).
+                Same keyframes as the CSS: [progress, opacity, translateY vh, scale]. Transform + opacity only. ---- */
+        if (!reduce && !(window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()'))) {
+            var layers = [
+                [document.querySelector('.bg-family'), [[0,1,0,1],[.09,0,-4,1.05],[1,0,-4,1.05]]],
+                [document.querySelector('.bg-map'),    [[0,0,6,1.06],[.05,0,6,1.06],[.10,.7,4,1.05],[.42,.7,-5,1],[.52,0,-7,1],[1,0,-7,1]]],
+                [document.querySelector('.bg-rings'),  [[0,0,5,.96],[.42,0,5,.96],[.52,.85,3,.98],[.72,.85,-4,1.03],[.80,0,-5,1.04],[1,0,-5,1.04]]],
+                [document.querySelector('.bg-warm'),   [[0,0,4,1],[.72,0,4,1],[.84,1,-2,1],[1,1,-2,1]]]
+            ];
+            var ticking = false;
+            var lerp = function (a, b, t) { return a + (b - a) * t; };
+            var paint = function () {
+                ticking = false;
+                var max = document.documentElement.scrollHeight - window.innerHeight;
+                var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+                var vh = window.innerHeight / 100;
+                layers.forEach(function (l) {
+                    var k = l[1], i = 0;
+                    while (i < k.length - 2 && p > k[i + 1][0]) i++;
+                    var a = k[i], b = k[i + 1], t = b[0] === a[0] ? 1 : Math.min(1, Math.max(0, (p - a[0]) / (b[0] - a[0])));
+                    l[0].style.opacity = lerp(a[1], b[1], t).toFixed(3);
+                    l[0].style.transform = 'translate3d(0,' + (lerp(a[2], b[2], t) * vh).toFixed(1) + 'px,0) scale(' + lerp(a[3], b[3], t).toFixed(3) + ')';
+                });
+            };
+            var req = function () { if (!ticking) { ticking = true; requestAnimationFrame(paint); } };
+            window.addEventListener('scroll', req, { passive: true });
+            window.addEventListener('resize', req);
+            paint();
+        }
+
+        /* ---- 2. Clips: play only while in view; WebM then MP4 sources are added on first view. ---- */
+
+        /* ---- Flow rows: reveal step by step on scroll (skipped entirely under reduced motion) ---- */
+        if (!reduce && 'IntersectionObserver' in window) {
+            var fio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); fio.unobserve(e.target); } }); }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+            var revealEls = document.querySelectorAll('.flow, .float-card');
+            revealEls.forEach(function (f) { f.classList.add('armed'); fio.observe(f); });
+            setTimeout(function () { revealEls.forEach(function (f) { f.classList.add('in'); }); }, 4000);   /* never leave content hidden */
+        }
+        if (reduce) return;
+
+        /* ---- 4. Typed ask in the hero: type, pause, fade, next. Static first ask when motion is reduced. ---- */
+        var tt = document.querySelector('.typed-text');
+        if (tt) {
+            var asks = JSON.parse(tt.dataset.asks), box = tt.parentNode, ai = 0, ci = 0;
+            var typeNext = function () {
+                if (ci <= asks[ai].length) { tt.textContent = asks[ai].slice(0, ci++); setTimeout(typeNext, 45 + Math.random() * 40); }
+                else setTimeout(function () { box.classList.add('fade'); setTimeout(function () { ai = (ai + 1) % asks.length; ci = 0; tt.textContent = ''; box.classList.remove('fade'); setTimeout(typeNext, 300); }, 500); }, 1800);
+            };
+            tt.textContent = ''; typeNext();
+        }
+        function addSources(v) {
+            if (v.dataset.ready) return;
+            v.dataset.ready = '1';
+            ['mp4'].forEach(function (ext) {
+                var s = document.createElement('source');
+                s.src = v.dataset.clip + '.' + ext;
+                s.type = 'video/' + ext;
+                v.appendChild(s);
+            });
+            v.load();
+        }
+        var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                var v = e.target;
+                if (v.closest('.hero-stack')) return;
+                if (e.isIntersecting) { v.dataset.off = ''; addSources(v); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+                else { v.dataset.off = '1'; v.pause(); }
+            });
+        }, { threshold: 0.35 }) : null;
+        document.querySelectorAll('video.clip').forEach(function (v) {
+            v.muted = true;
+            if (!v.closest('.hero-stack')) v.addEventListener('ended', function () {   /* hold the last frame, then replay */
+                setTimeout(function () { if (!v.dataset.off) { try { v.currentTime = 0; } catch (e) {} var p = v.play(); if (p && p.catch) p.catch(function () {}); } }, 1500);
+            });
+            if (io) io.observe(v);
+        });
+
+        /* ---- 3. Hero: sequence the clips with a cross-fade. A clip that is missing or fails just shows its poster for a few seconds. ---- */
+        var stack = document.querySelector('.hero-stack');
+        if (stack) {
+            var items = [].slice.call(stack.querySelectorAll('.stack-item'));
+            var dots = [].slice.call(document.querySelectorAll('.hero-dots i'));
+            var cur = 0, timer = null, visible = true;
+            stack.classList.add('js');
+            var show = function (i) {
+                items.forEach(function (el, n) { el.classList.toggle('on', n === i); });
+                dots.forEach(function (d, n) { d.classList.toggle('on', n === i); });
+            };
+            var next = function () { clearTimeout(timer); cur = (cur + 1) % items.length; play(); };
+            var play = function () {
+                show(cur);
+                var v = items[cur];
+                clearTimeout(timer);
+                if (!visible) return;
+                timer = setTimeout(next, 9000);                 /* safety: never stall on one clip */
+                if (v.tagName !== 'VIDEO') { clearTimeout(timer); timer = setTimeout(next, 4000); return; }
+                addSources(v);
+                try { v.currentTime = 0; } catch (e) {}
+                var p = v.play();
+                if (p && p.catch) p.catch(function () { clearTimeout(timer); timer = setTimeout(next, 4000); });
+            };
+            items.forEach(function (v) {
+                if (v.tagName !== 'VIDEO') return;
+                v.addEventListener('ended', function () { if (items[cur] === v) next(); });
+                v.addEventListener('error', function () { if (items[cur] === v) { clearTimeout(timer); timer = setTimeout(next, 4000); } }, true);
+            });
+            if (io || 'IntersectionObserver' in window) {
+                new IntersectionObserver(function (es) {
+                    visible = es[0].isIntersecting;
+                    if (visible) play(); else { clearTimeout(timer); items.forEach(function (v) { if (v.pause) v.pause(); }); }
+                }, { threshold: 0.2 }).observe(stack);
+            } else { play(); }
+        }
+    })();
+    </script>
 </body>
 </html>

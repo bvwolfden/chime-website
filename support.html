@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Support — Clann</title>
-    <meta name="description" content="Get help with Clann — setup, location sharing, screen time, invites, and privacy. Contact support@prvail.ai.">
+    <title>Support — Quimby</title>
+    <meta name="description" content="Get help with Quimby — setup, location sharing, screen time, invites, and privacy. Contact support@askquimby.com.">
     <meta name="theme-color" content="#0F3D34">
     <link rel="icon" type="image/png" href="assets/mark.png">
     <link rel="apple-touch-icon" href="assets/favicon-180.png">
@@ -63,12 +63,36 @@
         footer.site a { color:var(--green); text-decoration:none; }
         footer.site .fl { margin-bottom:12px; }
         footer.site .fl a { margin:0 10px; font-weight:500; }
+
+        /* ---------- Green header + footer (shared) ---------- */
+        header.site { background: rgba(15,61,52,.96); border-bottom: 1px solid rgba(234,219,200,.14); backdrop-filter: saturate(140%) blur(12px); }
+        .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+        .brand .brand-q { height: 40px; width: auto; display: block; }
+        .brand .brand-word { font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-weight: 500; font-size: 28px; letter-spacing: -0.01em; line-height: 1; color: #EADBC8; }
+        header.site .nav-links a, header.site .nav a.back { color: #CFE3DA; }
+        header.site .nav-links a:hover, header.site .nav a.back:hover { color: #EADBC8; }
+        header.site .nav-links a.nav-ask { color: #EADBC8 !important; }
+        header.site .nav-ask .dot { background: #F28D7D; }
+        header.site .nav-links a.nav-cta { background: #EADBC8; color: #0F3D34 !important; }
+        header.site .nav-links a.nav-cta:hover { background: #F6EBDD; color: #0F3D34 !important; }
+        footer.site { background: #0F3D34; color: #A9CFC2; border: 0; margin: 0; padding: 64px 0 32px; text-align: left; font-size: 14px; width: 100%; }
+        footer.site .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+        footer.site .foot { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; flex-wrap: wrap; }
+        footer.site .foot .tag { max-width: 24em; margin-top: 14px; font-size: 15px; color: #CFE3DA; }
+        footer.site .foot-links { display: flex; gap: 48px; flex-wrap: wrap; }
+        footer.site .foot-col h4 { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #A9CFC2; margin-bottom: 14px; }
+        footer.site .foot-col a { display: block; margin: 0 0 10px; color: #A9CFC2; text-decoration: none; font-size: 15px; font-weight: 400; transition: color .15s; }
+        footer.site .foot-col a:hover, footer.site .foot-bottom a:hover { color: #EADBC8; }
+        footer.site .foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(234,219,200,.18); font-size: 13px; color: #A9CFC2; }
+        footer.site .foot-bottom a { color: #A9CFC2; text-decoration: none; }
+        @media (max-width: 600px) { footer.site .foot { flex-direction: column; } .brand .brand-word { font-size: 24px; } .brand .brand-q { height: 34px; } }
     </style>
+    <!-- ANALYTICS DISABLED (pending privacy policy): <script src="assets/analytics.js" defer></script> -->
 </head>
 <body>
     <header class="site">
         <div class="nav">
-            <a class="brand" href="index.html" aria-label="Clann home"><img src="assets/logo-lockup.png" alt="Clann"></a>
+            <a class="brand" href="index.html" aria-label="Quimby home"><img class="brand-q" src="assets/logo-q-2x.png" width="28" height="34" alt=""><span class="brand-word">Quimby</span></a>
             <a class="back" href="index.html">← Back to home</a>
         </div>
     </header>
@@ -76,24 +100,24 @@
     <main class="wrap">
         <div class="hero">
             <h1>How can we help?</h1>
-            <p>Everything you need to get your family set up on Clann. Prefer to watch? See the <a href="videos.html">setup videos</a>.</p>
+            <p>Everything you need to get your family set up on Quimby. Prefer to watch? See the <a href="videos.html">setup videos</a>.</p>
         </div>
 
         <div class="contact-card">
             <h2>Talk to a human</h2>
             <p>Can't find your answer below? Email us — we read every message.</p>
-            <a class="btn" href="mailto:support@prvail.ai?subject=Clann%20Support">✉️ support@prvail.ai</a>
+            <a class="btn" href="mailto:support@askquimby.com?subject=Quimby%20Support">✉️ support@askquimby.com</a>
         </div>
 
         <section class="s">
             <h2>Getting started</h2>
 
             <details class="faq" open>
-                <summary>How do I set up Clann for my family?<span class="plus"></span></summary>
+                <summary>How do I set up Quimby for my family?<span class="plus"></span></summary>
                 <div class="body">
                     <p>Setup takes just a few minutes:</p>
                     <ul>
-                        <li>Download Clann on the parent's iPhone and sign in with your Apple Account.</li>
+                        <li>Download Quimby on the parent's iPhone and sign in with your Apple Account.</li>
                         <li>Create your family, then send an invite to each family member.</li>
                         <li>On each person's phone, open the invite to join and choose their location-sharing preference.</li>
                         <li>For a child's device, follow the on-screen prompts to enable location and (optionally) Screen Time controls.</li>
@@ -105,14 +129,14 @@
             <details class="faq">
                 <summary>How do family invites work?<span class="plus"></span></summary>
                 <div class="body">
-                    <p>From the app, tap to invite a family member and share the link or code with them. When they open it on their iPhone, Clann connects their device to your family automatically. Invites are private to your family and can be managed from the app.</p>
+                    <p>From the app, tap to invite a family member and share the link or code with them. When they open it on their iPhone, Quimby connects their device to your family automatically. Invites are private to your family and can be managed from the app.</p>
                 </div>
             </details>
 
             <details class="faq">
-                <summary>Which devices does Clann support?<span class="plus"></span></summary>
+                <summary>Which devices does Quimby support?<span class="plus"></span></summary>
                 <div class="body">
-                    <p>Clann is built for iPhone. Location sharing and parental controls rely on Apple frameworks that are available on modern versions of iOS. For the best experience, keep everyone's device on a recent iOS version.</p>
+                    <p>Quimby is built for iPhone. Location sharing and parental controls rely on Apple frameworks that are available on modern versions of iOS. For the best experience, keep everyone's device on a recent iOS version.</p>
                 </div>
             </details>
         </section>
@@ -121,10 +145,10 @@
             <h2>Location &amp; places</h2>
 
             <details class="faq">
-                <summary>Why does Clann need "Always" location access?<span class="plus"></span></summary>
+                <summary>Why does Quimby need "Always" location access?<span class="plus"></span></summary>
                 <div class="body">
                     <p>To show live location and notify your family when someone arrives at or leaves a place, iOS requires background ("Always") location permission. Without it, locations only update while the app is open, and arrival alerts won't fire reliably.</p>
-                    <p>You can review or change this anytime in <strong>Settings → Privacy &amp; Security → Location Services → Clann</strong>.</p>
+                    <p>You can review or change this anytime in <strong>Settings → Privacy &amp; Security → Location Services → Quimby</strong>.</p>
                 </div>
             </details>
 
@@ -133,18 +157,18 @@
                 <div class="body">
                     <p>A stale location is almost always a device or permission issue on <em>that</em> person's phone. Check that, on their device:</p>
                     <ul>
-                        <li>Clann's location permission is set to <strong>Always</strong> and <strong>Precise Location</strong> is on.</li>
+                        <li>Quimby's location permission is set to <strong>Always</strong> and <strong>Precise Location</strong> is on.</li>
                         <li>Location Services is enabled and the phone has signal and battery.</li>
                         <li>They're actively sharing their location in the app.</li>
                     </ul>
-                    <p>Opening Clann on their phone will refresh their position right away.</p>
+                    <p>Opening Quimby on their phone will refresh their position right away.</p>
                 </div>
             </details>
 
             <details class="faq">
                 <summary>How do I add a place like home or school?<span class="plus"></span></summary>
                 <div class="body">
-                    <p>Open the <strong>Places</strong> tab, add a location, and give it a name. Clann will let the family know when someone arrives at or leaves that place. You can adjust the area for each place so alerts trigger where you want them.</p>
+                    <p>Open the <strong>Places</strong> tab, add a location, and give it a name. Quimby will let the family know when someone arrives at or leaves that place. You can adjust the area for each place so alerts trigger where you want them.</p>
                 </div>
             </details>
 
@@ -162,7 +186,7 @@
             <details class="faq">
                 <summary>How do I set screen-time limits for my child?<span class="plus"></span></summary>
                 <div class="body">
-                    <p>On the parent device, open your child's controls and set app or category limits, bedtime, and downtime. On the child's device, you'll approve Apple's Screen Time permission once (Family Controls). After that, Clann applies the limits and shows a calm block screen when one is reached.</p>
+                    <p>On the parent device, open your child's controls and set app or category limits, bedtime, and downtime. On the child's device, you'll approve Apple's Screen Time permission once (Family Controls). After that, Quimby applies the limits and shows a calm block screen when one is reached.</p>
                 </div>
             </details>
 
@@ -176,7 +200,7 @@
             <details class="faq">
                 <summary>The block screen or a limit isn't behaving as expected<span class="plus"></span></summary>
                 <div class="body">
-                    <p>Make sure the child's device has completed the Screen Time (Family Controls) setup and is signed in to iCloud with the child's own Apple Account. If usage or limits look off after restoring a phone from backup, re-check that iCloud sign-in — it's the most common cause. Still stuck? Email <a href="mailto:support@prvail.ai?subject=Clann%20Screen%20Time">support@prvail.ai</a> and describe what you're seeing.</p>
+                    <p>Make sure the child's device has completed the Screen Time (Family Controls) setup and is signed in to iCloud with the child's own Apple Account. If usage or limits look off after restoring a phone from backup, re-check that iCloud sign-in — it's the most common cause. Still stuck? Email <a href="mailto:support@askquimby.com?subject=Quimby%20Screen%20Time">support@askquimby.com</a> and describe what you're seeing.</p>
                 </div>
             </details>
         </section>
@@ -194,7 +218,7 @@
             <details class="faq">
                 <summary>How do I delete my account or data?<span class="plus"></span></summary>
                 <div class="body">
-                    <p>You can remove family members and delete your account from within the app. Deleting your account removes your associated personal data (aside from limited records we may be legally required to keep). Prefer we handle it? Email <a href="mailto:support@prvail.ai?subject=Clann%20Delete%20My%20Data">support@prvail.ai</a>.</p>
+                    <p>You can remove family members and delete your account from within the app. Deleting your account removes your associated personal data (aside from limited records we may be legally required to keep). Prefer we handle it? Email <a href="mailto:support@askquimby.com?subject=Quimby%20Delete%20My%20Data">support@askquimby.com</a>.</p>
                 </div>
             </details>
 
@@ -211,7 +235,7 @@
             <details class="faq">
                 <summary>Contact support<span class="plus"></span></summary>
                 <div class="body">
-                    <p>Email <a href="mailto:support@prvail.ai?subject=Clann%20Support">support@prvail.ai</a> with a short description of what's happening and which device (parent or child) it's on. If it's about location or screen time, letting us know the iOS version helps us help you faster.</p>
+                    <p>Email <a href="mailto:support@askquimby.com?subject=Quimby%20Support">support@askquimby.com</a> with a short description of what's happening and which device (parent or child) it's on. If it's about location or screen time, letting us know the iOS version helps us help you faster.</p>
                 </div>
             </details>
         </section>
@@ -219,8 +243,33 @@
 
     <footer class="site">
         <div class="wrap">
-            <div class="fl"><a href="index.html">Home</a> · <a href="videos.html">Videos</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:support@prvail.ai">Contact</a></div>
-            <div>© 2026 Clann. All rights reserved.</div>
+            <div class="foot">
+                <div>
+                    <a class="brand" href="index.html" aria-label="Quimby home"><img class="brand-q" src="assets/logo-q-2x.png" width="28" height="34" alt=""><span class="brand-word">Quimby</span></a>
+                    <p class="tag">Family rules, just ask. Location, screen time and peace of mind for the whole family.</p>
+                </div>
+                <div class="foot-links">
+                    <div class="foot-col">
+                        <h4>Product</h4>
+                        <a href="index.html#ask">Ask Quimby</a>
+                        <a href="index.html#faq">FAQ</a>
+                        <a href="index.html#privacy">Privacy</a>
+                        <a href="videos.html">Setup videos</a>
+                        <a data-cta="appstore_footer" href="https://apps.apple.com/app/id6755217813">Download</a>
+                    </div>
+                    <div class="foot-col">
+                        <h4>Company</h4>
+                        <a href="support.html">Support</a>
+                        <a href="privacy.html">Privacy Policy</a>
+                        <a href="terms.html">Terms of Service</a>
+                        <a href="mailto:support@askquimby.com">Contact</a>
+                    </div>
+                </div>
+            </div>
+            <div class="foot-bottom">
+                <span>&copy; 2026 Quimby. All rights reserved.</span>
+                <span>Made for families &middot; <a href="mailto:support@askquimby.com">support@askquimby.com</a></span>
+            </div>
         </div>
     </footer>
 </body>

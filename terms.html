@@ -6,8 +6,8 @@
     <title>Terms of Service — Quimby</title>
     <meta name="description" content="The terms that govern your use of Quimby, the family location-sharing and parental-controls app.">
     <meta name="theme-color" content="#0F3D34">
-    <link rel="icon" type="image/png" href="assets/quimby-mark.png">
-    <link rel="apple-touch-icon" href="assets/quimby-favicon-180.png">
+    <link rel="icon" type="image/png" href="assets/mark.png">
+    <link rel="apple-touch-icon" href="assets/favicon-180.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -49,12 +49,36 @@
         footer.site a { color:var(--green); text-decoration:none; }
         footer.site .fl { margin-bottom:12px; }
         footer.site .fl a { margin:0 10px; font-weight:500; }
+
+        /* ---------- Green header + footer (shared) ---------- */
+        header.site { background: rgba(15,61,52,.96); border-bottom: 1px solid rgba(234,219,200,.14); backdrop-filter: saturate(140%) blur(12px); }
+        .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+        .brand .brand-q { height: 40px; width: auto; display: block; }
+        .brand .brand-word { font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-weight: 500; font-size: 28px; letter-spacing: -0.01em; line-height: 1; color: #EADBC8; }
+        header.site .nav-links a, header.site .nav a.back { color: #CFE3DA; }
+        header.site .nav-links a:hover, header.site .nav a.back:hover { color: #EADBC8; }
+        header.site .nav-links a.nav-ask { color: #EADBC8 !important; }
+        header.site .nav-ask .dot { background: #F28D7D; }
+        header.site .nav-links a.nav-cta { background: #EADBC8; color: #0F3D34 !important; }
+        header.site .nav-links a.nav-cta:hover { background: #F6EBDD; color: #0F3D34 !important; }
+        footer.site { background: #0F3D34; color: #A9CFC2; border: 0; margin: 0; padding: 64px 0 32px; text-align: left; font-size: 14px; width: 100%; }
+        footer.site .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+        footer.site .foot { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; flex-wrap: wrap; }
+        footer.site .foot .tag { max-width: 24em; margin-top: 14px; font-size: 15px; color: #CFE3DA; }
+        footer.site .foot-links { display: flex; gap: 48px; flex-wrap: wrap; }
+        footer.site .foot-col h4 { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #A9CFC2; margin-bottom: 14px; }
+        footer.site .foot-col a { display: block; margin: 0 0 10px; color: #A9CFC2; text-decoration: none; font-size: 15px; font-weight: 400; transition: color .15s; }
+        footer.site .foot-col a:hover, footer.site .foot-bottom a:hover { color: #EADBC8; }
+        footer.site .foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(234,219,200,.18); font-size: 13px; color: #A9CFC2; }
+        footer.site .foot-bottom a { color: #A9CFC2; text-decoration: none; }
+        @media (max-width: 600px) { footer.site .foot { flex-direction: column; } .brand .brand-word { font-size: 24px; } .brand .brand-q { height: 34px; } }
     </style>
+    <!-- ANALYTICS DISABLED (pending privacy policy): <script src="assets/analytics.js" defer></script> -->
 </head>
 <body>
     <header class="site">
         <div class="nav">
-            <a class="brand" href="index.html" aria-label="Quimby home"><img src="assets/quimby-logo-lockup.png" alt="Quimby"></a>
+            <a class="brand" href="index.html" aria-label="Quimby home"><img class="brand-q" src="assets/logo-q-2x.png" width="28" height="34" alt=""><span class="brand-word">Quimby</span></a>
             <a class="back" href="index.html">← Back to home</a>
         </div>
     </header>
@@ -162,15 +186,40 @@
 
         <section class="s" id="contact">
             <h2>14. Contact</h2>
-            <p><strong>Email:</strong> <a href="mailto:support@prvail.ai?subject=Quimby%20Terms">support@prvail.ai</a><br>
+            <p><strong>Email:</strong> <a href="mailto:support@askquimby.com?subject=Quimby%20Terms">support@askquimby.com</a><br>
             <strong>Operator:</strong> Brian Vukmir (Quimby), United States</p>
         </section>
     </main>
 
     <footer class="site">
         <div class="wrap">
-            <div class="fl"><a href="index.html">Home</a> · <a href="videos.html">Videos</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a> · <a href="mailto:support@prvail.ai">Contact</a></div>
-            <div>© 2026 Quimby. All rights reserved.</div>
+            <div class="foot">
+                <div>
+                    <a class="brand" href="index.html" aria-label="Quimby home"><img class="brand-q" src="assets/logo-q-2x.png" width="28" height="34" alt=""><span class="brand-word">Quimby</span></a>
+                    <p class="tag">Family rules, just ask. Location, screen time and peace of mind for the whole family.</p>
+                </div>
+                <div class="foot-links">
+                    <div class="foot-col">
+                        <h4>Product</h4>
+                        <a href="index.html#ask">Ask Quimby</a>
+                        <a href="index.html#faq">FAQ</a>
+                        <a href="index.html#privacy">Privacy</a>
+                        <a href="videos.html">Setup videos</a>
+                        <a data-cta="appstore_footer" href="https://apps.apple.com/app/id6755217813">Download</a>
+                    </div>
+                    <div class="foot-col">
+                        <h4>Company</h4>
+                        <a href="support.html">Support</a>
+                        <a href="privacy.html">Privacy Policy</a>
+                        <a href="terms.html">Terms of Service</a>
+                        <a href="mailto:support@askquimby.com">Contact</a>
+                    </div>
+                </div>
+            </div>
+            <div class="foot-bottom">
+                <span>&copy; 2026 Quimby. All rights reserved.</span>
+                <span>Made for families &middot; <a href="mailto:support@askquimby.com">support@askquimby.com</a></span>
+            </div>
         </div>
     </footer>
 </body>

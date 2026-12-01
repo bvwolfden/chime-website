@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Setup videos — Clann</title>
-    <meta name="description" content="Short narrated videos that walk you through setting up Clann: inviting your child, location done right, and Screen Time that holds.">
+    <title>Setup videos — Quimby</title>
+    <meta name="description" content="Short narrated videos that walk you through setting up Quimby: inviting your child, location done right, and Screen Time that holds.">
     <meta name="theme-color" content="#0F3D34">
     <link rel="icon" type="image/png" href="assets/mark.png">
     <link rel="apple-touch-icon" href="assets/favicon-180.png">
@@ -66,12 +66,36 @@
         @media (min-width: 720px) {
             article.video .body { padding:28px 32px 32px; }
         }
+
+        /* ---------- Green header + footer (shared) ---------- */
+        header.site { background: rgba(15,61,52,.96); border-bottom: 1px solid rgba(234,219,200,.14); backdrop-filter: saturate(140%) blur(12px); }
+        .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+        .brand .brand-q { height: 40px; width: auto; display: block; }
+        .brand .brand-word { font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-weight: 500; font-size: 28px; letter-spacing: -0.01em; line-height: 1; color: #EADBC8; }
+        header.site .nav-links a, header.site .nav a.back { color: #CFE3DA; }
+        header.site .nav-links a:hover, header.site .nav a.back:hover { color: #EADBC8; }
+        header.site .nav-links a.nav-ask { color: #EADBC8 !important; }
+        header.site .nav-ask .dot { background: #F28D7D; }
+        header.site .nav-links a.nav-cta { background: #EADBC8; color: #0F3D34 !important; }
+        header.site .nav-links a.nav-cta:hover { background: #F6EBDD; color: #0F3D34 !important; }
+        footer.site { background: #0F3D34; color: #A9CFC2; border: 0; margin: 0; padding: 64px 0 32px; text-align: left; font-size: 14px; width: 100%; }
+        footer.site .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+        footer.site .foot { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; flex-wrap: wrap; }
+        footer.site .foot .tag { max-width: 24em; margin-top: 14px; font-size: 15px; color: #CFE3DA; }
+        footer.site .foot-links { display: flex; gap: 48px; flex-wrap: wrap; }
+        footer.site .foot-col h4 { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #A9CFC2; margin-bottom: 14px; }
+        footer.site .foot-col a { display: block; margin: 0 0 10px; color: #A9CFC2; text-decoration: none; font-size: 15px; font-weight: 400; transition: color .15s; }
+        footer.site .foot-col a:hover, footer.site .foot-bottom a:hover { color: #EADBC8; }
+        footer.site .foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(234,219,200,.18); font-size: 13px; color: #A9CFC2; }
+        footer.site .foot-bottom a { color: #A9CFC2; text-decoration: none; }
+        @media (max-width: 600px) { footer.site .foot { flex-direction: column; } .brand .brand-word { font-size: 24px; } .brand .brand-q { height: 34px; } }
     </style>
+    <!-- ANALYTICS DISABLED (pending privacy policy): <script src="assets/analytics.js" defer></script> -->
 </head>
 <body>
     <header class="site">
         <div class="nav">
-            <a class="brand" href="index.html" aria-label="Clann home"><img src="assets/logo-lockup.png" alt="Clann"></a>
+            <a class="brand" href="index.html" aria-label="Quimby home"><img class="brand-q" src="assets/logo-q-2x.png" width="28" height="34" alt=""><span class="brand-word">Quimby</span></a>
             <a class="back" href="index.html">← Back to home</a>
         </div>
     </header>
@@ -79,24 +103,24 @@
     <main class="wrap">
         <div class="hero">
             <h1>Setup videos</h1>
-            <p>Short, narrated walkthroughs of getting your family on Clann. Ten minutes of setup, once, and you're done.</p>
+            <p>Short, narrated walkthroughs of getting your family on Quimby. Ten minutes of setup, once, and you're done.</p>
         </div>
 
         <div class="videos">
             <article class="video" id="welcome">
-                <video controls playsinline preload="metadata" poster="videos/Video2-poster.jpg" aria-label="Welcome to Clann">
+                <video controls playsinline preload="metadata" poster="videos/Video2-poster.jpg" aria-label="Welcome to Quimby">
                     <source src="videos/Video2.mp4" type="video/mp4">
                     Your browser can't play this video. <a href="videos/Video2.mp4">Download it instead.</a>
                 </video>
                 <div class="body">
                     <div class="eyebrow">Overview <span class="dot"></span> 1:03</div>
-                    <h2>Welcome to Clann</h2>
+                    <h2>Welcome to Quimby</h2>
                     <p class="lede">A one-minute tour: everyone on one map, safe arrivals, and screen time that holds.</p>
                     <details>
                         <summary>What's covered</summary>
-                        <p>Shannon walks through what Clann does for your family — the live map with battery levels, arrival alerts for school, home, and practice, driving trips door to door, and the gentle guardrail on the kids' phones: limits and bedtime that hold, a block screen that explains why, and one tap to ask for more time.</p>
+                        <p>Shannon walks through what Quimby does for your family — the live map with battery levels, arrival alerts for school, home, and practice, driving trips door to door, and the gentle guardrail on the kids' phones: limits and bedtime that hold, a block screen that explains why, and one tap to ask for more time.</p>
                         <ol>
-                            <li>Your clann, live on the map</li>
+                            <li>Your family, live on the map</li>
                             <li>Arrival alerts, battery, driving trips</li>
                             <li>A gentle guardrail for the kids</li>
                         </ol>
@@ -105,17 +129,17 @@
             </article>
 
             <article class="video" id="getting-your-child-on">
-                <video controls playsinline preload="metadata" poster="videos/Video1-poster.jpg" aria-label="Getting your child on Clann">
+                <video controls playsinline preload="metadata" poster="videos/Video1-poster.jpg" aria-label="Getting your child on Quimby">
                     <source src="videos/Video1.mp4" type="video/mp4">
                     Your browser can't play this video. <a href="videos/Video1.mp4">Download it instead.</a>
                 </video>
                 <div class="body">
                     <div class="eyebrow">Full setup <span class="dot"></span> 2:56</div>
-                    <h2>Getting your child on Clann</h2>
+                    <h2>Getting your child on Quimby</h2>
                     <p class="lede">Ten minutes, once, and you're done — invite, join, permissions, Screen Time.</p>
                     <details>
                         <summary>What's covered</summary>
-                        <p>The full setup, start to finish. Invite your child from your phone (six-letter code, QR, or share link — the invite lives for fifteen minutes). Join from their phone — under 12 needs no sign-in, teens sign in with Apple first. Then permissions one screen at a time: Location set to Always, Background App Refresh, Cellular Data. Finally the important one: a child account in your Apple Family, Screen Time on, Clann allowed, and the optional locks — each one explained, each one your call.</p>
+                        <p>The full setup, start to finish. Invite your child from your phone (six-letter code, QR, or share link — the invite lives for fifteen minutes). Join from their phone — under 12 needs no sign-in, teens sign in with Apple first. Then permissions one screen at a time: Location set to Always, Background App Refresh, Cellular Data. Finally the important one: a child account in your Apple Family, Screen Time on, Quimby allowed, and the optional locks — each one explained, each one your call.</p>
                         <ol>
                             <li>Invite from your phone</li>
                             <li>Join from their phone</li>
@@ -135,13 +159,13 @@
                 <div class="body">
                     <div class="eyebrow">Location <span class="dot"></span> 1:13</div>
                     <h2>Location, done right</h2>
-                    <p class="lede">iOS asks twice. Always is the one that matters — plus two switches that keep Clann awake.</p>
+                    <p class="lede">iOS asks twice. Always is the one that matters — plus two switches that keep Quimby awake.</p>
                     <details>
                         <summary>What's covered</summary>
-                        <p>When Clann asks for location, iOS offers While Using first — say yes. Then the second question: change to Always? That's what puts your child on the map when the phone is locked, in a pocket, in a backpack across town. If the second prompt never showed, open Settings → clann → Location, choose Always, and keep Precise Location on. Then Background App Refresh and Cellular Data, so iOS never quietly puts Clann to sleep.</p>
+                        <p>When Quimby asks for location, iOS offers While Using first — say yes. Then the second question: change to Always? That's what puts your child on the map when the phone is locked, in a pocket, in a backpack across town. If the second prompt never showed, open Settings → Quimby → Location, choose Always, and keep Precise Location on. Then Background App Refresh and Cellular Data, so iOS never quietly puts Quimby to sleep.</p>
                         <ol>
                             <li>While Using first, then Always</li>
-                            <li>If the prompt never came: Settings → clann → Location</li>
+                            <li>If the prompt never came: Settings → Quimby → Location</li>
                             <li>Background App Refresh + Cellular Data</li>
                         </ol>
                     </details>
@@ -159,10 +183,10 @@
                     <p class="lede">Build on Apple's own Screen Time so limits can't just be switched off.</p>
                     <details>
                         <summary>What's covered</summary>
-                        <p>First, the foundation — and it happens on your phone: your child's Apple ID should be a child account in your Apple Family (Settings → your name → Family Sharing → Add Member). Then on their phone, turn on Screen Time and allow Clann's access when Apple asks for your approval. Skip the family step and Clann can only partly protect the phone. Then the locks — a Screen Time passcode, and locks on location, cellular, background activity, and account changes. When you're done, the protection summary tells you honestly what's locked and what's still open.</p>
+                        <p>First, the foundation — and it happens on your phone: your child's Apple ID should be a child account in your Apple Family (Settings → your name → Family Sharing → Add Member). Then on their phone, turn on Screen Time and allow Quimby's access when Apple asks for your approval. Skip the family step and Quimby can only partly protect the phone. Then the locks — a Screen Time passcode, and locks on location, cellular, background activity, and account changes. When you're done, the protection summary tells you honestly what's locked and what's still open.</p>
                         <ol>
                             <li>The foundation: a child account in your Apple Family</li>
-                            <li>Turn on Screen Time, allow Clann (strong mode)</li>
+                            <li>Turn on Screen Time, allow Quimby (strong mode)</li>
                             <li>The locks — optional, each one explained</li>
                             <li>The protection summary + the block screen</li>
                         </ol>
@@ -175,14 +199,39 @@
             <h2>Still stuck?</h2>
             <p>The Support page has the written version of every step, and a human on the other end of the email.</p>
             <a class="btn" href="support.html">Read the FAQ</a>
-            <a class="btn" href="mailto:support@prvail.ai?subject=Clann%20Setup">✉️ support@prvail.ai</a>
+            <a class="btn" href="mailto:support@askquimby.com?subject=Quimby%20Setup">✉️ support@askquimby.com</a>
         </div>
     </main>
 
     <footer class="site">
         <div class="wrap">
-            <div class="fl"><a href="index.html">Home</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:support@prvail.ai">Contact</a></div>
-            <div>© 2026 Clann. All rights reserved.</div>
+            <div class="foot">
+                <div>
+                    <a class="brand" href="index.html" aria-label="Quimby home"><img class="brand-q" src="assets/logo-q-2x.png" width="28" height="34" alt=""><span class="brand-word">Quimby</span></a>
+                    <p class="tag">Family rules, just ask. Location, screen time and peace of mind for the whole family.</p>
+                </div>
+                <div class="foot-links">
+                    <div class="foot-col">
+                        <h4>Product</h4>
+                        <a href="index.html#ask">Ask Quimby</a>
+                        <a href="index.html#faq">FAQ</a>
+                        <a href="index.html#privacy">Privacy</a>
+                        <a href="videos.html">Setup videos</a>
+                        <a data-cta="appstore_footer" href="https://apps.apple.com/app/id6755217813">Download</a>
+                    </div>
+                    <div class="foot-col">
+                        <h4>Company</h4>
+                        <a href="support.html">Support</a>
+                        <a href="privacy.html">Privacy Policy</a>
+                        <a href="terms.html">Terms of Service</a>
+                        <a href="mailto:support@askquimby.com">Contact</a>
+                    </div>
+                </div>
+            </div>
+            <div class="foot-bottom">
+                <span>&copy; 2026 Quimby. All rights reserved.</span>
+                <span>Made for families &middot; <a href="mailto:support@askquimby.com">support@askquimby.com</a></span>
+            </div>
         </div>
     </footer>
 </body>
