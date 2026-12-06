@@ -72,6 +72,11 @@
         @media (prefers-color-scheme: dark) { button { background:#EADBC8; color:#0F3D34; } }
         button.secondary { background:transparent; color:var(--green); border:1px solid var(--line); }
         button[disabled] { opacity:.55; cursor:default; }
+        #appleBox { margin-bottom: 6px; }
+        #appleid-signin { width: 100%; max-width: 320px; height: 48px; cursor: pointer; }
+        details.review { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+        details.review summary { cursor: pointer; color: var(--body); font-weight: 600; }
+        details.review[open] summary { margin-bottom: 12px; }
         .msg { min-height: 1.5em; font-weight:500; }
         .msg.err { color:var(--warn); }
         .msg.ok { color:var(--ok); }
@@ -92,7 +97,8 @@
         @media (max-width: 600px) { .brand .brand-word { font-size: 24px; } .brand .brand-q { height: 34px; } }
     </style>
 </head>
-<body>
+<!-- data-apple-services-id: the Sign in with Apple Services ID (public, not a secret). Empty = the Apple button stays hidden. Setup: docs/runbooks/release-a-phone.md section 6 in the app repo. -->
+<body data-apple-services-id="">
     <header class="site">
         <div class="nav">
             <a class="brand" href="../../index.html" aria-label="Quimby home"><img class="brand-q" src="../../assets/logo-q-2x.png" width="28" height="34" alt=""><span class="brand-word">Quimby</span></a>
@@ -153,9 +159,16 @@
 
         <section class="s" id="release">
             <h2>3. Release it from this page</h2>
-            <p class="lead">Sign in with your email. You will see the phones from any family you were a parent in. Then you can release one.</p>
+            <p class="lead">Sign in with the same Apple Account you use in the Quimby app. You will see the phones from any family you were a parent in. Then you can release one.</p>
 
             <div class="card">
+                <div class="step" id="appleStep" hidden>
+                    <div id="appleBox"><div id="appleid-signin" data-type="sign-in" data-border="true" data-border-radius="25" role="button" aria-label="Sign in with Apple"></div></div>
+                    <p class="msg" id="appleMsg" role="status" aria-live="polite"></p>
+                </div>
+
+                <details class="review" id="reviewLogin">
+                <summary>Sign in with an email code instead (review login)</summary>
                 <form class="step" id="emailForm" autocomplete="on" novalidate>
                     <label for="email">Your email</label>
                     <input type="email" id="email" name="email" inputmode="email" autocomplete="email" required placeholder="you@example.com">
@@ -170,6 +183,7 @@
                     <button type="button" class="secondary" id="restartBtn">Use a different email</button>
                     <p class="msg" id="codeMsg" role="status" aria-live="polite"></p>
                 </form>
+                </details>
 
                 <div id="devicesStep" hidden>
                     <h3>Your child's phones</h3>
@@ -238,6 +252,85 @@
         }
 
         var NETWORK = "We couldn't reach Quimby. Check your internet and try again.";
+
+        function signedIn(token) {
+            session.token = token;
+            session.challengeId = null;
+            $('appleStep').hidden = true;
+            $('reviewLogin').hidden = true;
+            $('devicesStep').hidden = false;
+            loadDevices();
+        }
+
+        // Sign in with Apple (primary). Only shown when the page knows its Services ID.
+        var servicesId = (document.body.getAttribute('data-apple-services-id') || '').trim();
+        function showEmailOnly() {
+            $('appleStep').hidden = true;
+            $('reviewLogin').open = true;
+        }
+        function randomState() {
+            var a = new Uint8Array(16);
+            window.crypto.getRandomValues(a);
+            return Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+        }
+        if (!servicesId) {
+            showEmailOnly();
+        } else {
+            var appleState = randomState();
+            var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            $('appleid-signin').setAttribute('data-color', dark ? 'white' : 'black');
+            $('appleStep').hidden = false;
+            var sdk = document.createElement('script');
+            sdk.src = 'https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js';
+            sdk.async = true;
+            sdk.onload = function () {
+                try {
+                    window.AppleID.auth.init({
+                        clientId: servicesId,
+                        scope: 'email',
+                        redirectURI: window.location.origin + window.location.pathname,
+                        state: appleState,
+                        usePopup: true
+                    });
+                } catch (err) {
+                    say($('appleMsg'), "Sign in with Apple isn't available right now. Use the email code below.", 'err');
+                    $('reviewLogin').open = true;
+                }
+            };
+            sdk.onerror = function () {
+                say($('appleMsg'), "Sign in with Apple didn't load. Check your internet, or use the email code below.", 'err');
+                $('reviewLogin').open = true;
+            };
+            document.head.appendChild(sdk);
+
+            document.addEventListener('AppleIDSignInOnSuccess', function (event) {
+                var auth = event.detail && event.detail.authorization;
+                var idToken = auth && auth.id_token;
+                if (!idToken || auth.state !== appleState) {
+                    say($('appleMsg'), "That sign-in didn't work. Try again.", 'err');
+                    return;
+                }
+                say($('appleMsg'), 'Signing in…');
+                call('POST', '/auth/apple', { identityToken: idToken, client: 'web' }).then(function (r) {
+                    if (r.status === 200 && r.data.token) { say($('appleMsg'), ''); signedIn(r.data.token); return; }
+                    if (r.status === 404) {
+                        say($('appleMsg'), (r.data && r.data.message) || 'There is no Quimby account for this Apple Account. Sign in with the Apple Account you use in the Quimby app.', 'err');
+                    } else if (r.status === 503) {
+                        say($('appleMsg'), "Signing in with Apple isn't set up yet. Use step 1 or 2 above.", 'err');
+                    } else if (r.status === 429) {
+                        say($('appleMsg'), TOO_MANY, 'err');
+                    } else {
+                        say($('appleMsg'), "That sign-in didn't work. Try again.", 'err');
+                    }
+                }).catch(function () { say($('appleMsg'), NETWORK, 'err'); });
+            });
+            document.addEventListener('AppleIDSignInOnFailure', function (event) {
+                var code = event.detail && event.detail.error;
+                // Closing the Apple window is not an error worth shouting about.
+                if (code === 'popup_closed_by_user' || code === 'user_cancelled_authorize') { say($('appleMsg'), ''); return; }
+                say($('appleMsg'), "That sign-in didn't work. Try again.", 'err');
+            });
+        }
         var TOO_MANY = 'Too many tries. Wait a minute, then try again.';
 
         // Step 1: email -> code.
@@ -285,11 +378,8 @@
                 $('codeBtn').disabled = false;
                 $('code').value = '';
                 if (r.status === 200 && r.data.token) {
-                    session.token = r.data.token;
-                    session.challengeId = null;
                     $('codeForm').hidden = true;
-                    $('devicesStep').hidden = false;
-                    loadDevices();
+                    signedIn(r.data.token);
                 } else if (r.data && r.data.error === 'challenge_expired') {
                     say($('codeMsg'), 'That code is too old. Use a different email or send a new code.', 'err');
                 } else if (r.status === 429) {
@@ -358,7 +448,7 @@
             if (!session.token) return Promise.resolve([]);
             return call('GET', '/screen-time/parent/devices', null, session.token).then(function (r) {
                 if (r.status === 200 && Array.isArray(r.data.devices)) { render(r.data.devices); return r.data.devices; }
-                if (r.status === 401) { say($('devicesMsg'), 'Your sign-in ran out. Reload the page and sign in again.', 'err'); stopPolling(); return []; }
+                if (r.status === 401 || r.status === 403) { say($('devicesMsg'), 'Your sign-in ran out. Reload the page and sign in again.', 'err'); stopPolling(); return []; }
                 if (r.status === 429) { say($('devicesMsg'), TOO_MANY, 'err'); return []; }
                 say($('devicesMsg'), "We couldn't load the phones. Try again.", 'err');
                 return [];
