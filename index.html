@@ -5,22 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quimby family app: screen time &amp; location, just ask</title>
     <meta name="description" content="Quimby is the free family app for iPhone where you change screen time and location rules by just asking. Bedtime that ends gently, Driving Safety for teens, Drive To, AI Controls and a live family map. Nothing changes until you confirm.">
-    <meta name="theme-color" content="#0F3D34">
+    <meta name="theme-color" content="#11141a">
 
     <!-- Open Graph / social -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Quimby family app: screen time &amp; location, just ask">
     <meta property="og:description" content="The free family app where you change screen time and location rules by just asking. Nothing changes until you confirm.">
     <meta property="og:url" content="https://askquimby.com">
-    <meta property="og:image" content="https://askquimby.com/assets/hero-illustration.png">
+    <meta property="og:image" content="https://askquimby.com/assets/soft/og-image.png">
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" type="image/png" href="assets/mark.png">
     <link rel="apple-touch-icon" href="assets/favicon-180.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="assets/fonts/Figtree-700.ttf" as="font" type="font/ttf" crossorigin>
 
     <script>
     /* Hero variant, decided before first paint. Source of truth is the Mixpanel flag "web_hero_variant" (see assets/analytics.js);
@@ -36,535 +34,308 @@
     })();
     </script>
     <style>
+        /* ===== Quimby site, "Soft" look. Tokens are the app's Soft tokens (design/mockups/redesign-2026-12/soft/a.css). ===== */
+        @font-face { font-family: 'Figtree'; font-weight: 400; font-style: normal; font-display: swap; src: url('assets/fonts/Figtree-400.ttf') format('truetype'); }
+        @font-face { font-family: 'Figtree'; font-weight: 500; font-style: normal; font-display: swap; src: url('assets/fonts/Figtree-500.ttf') format('truetype'); }
+        @font-face { font-family: 'Figtree'; font-weight: 600; font-style: normal; font-display: swap; src: url('assets/fonts/Figtree-600.ttf') format('truetype'); }
+        @font-face { font-family: 'Figtree'; font-weight: 700; font-style: normal; font-display: swap; src: url('assets/fonts/Figtree-700.ttf') format('truetype'); }
+        @font-face { font-family: 'Figtree'; font-weight: 800; font-style: normal; font-display: swap; src: url('assets/fonts/Figtree-800.ttf') format('truetype'); }
+
+        /* Dark is the site's look for every visitor (Brian, 2026-12-14). The Light set is kept below under
+           [data-theme="light"]; nothing sets that attribute. To restore Light, revert the commit that made Dark unconditional. */
         :root {
-            --ink: #0F3D34;      /* deep green — primary text */
-            --green: #3A6B57;    /* brand green */
-            --sage: #7BAE9F;     /* soft sage */
-            --cream: #EADBC8;    /* warm cream */
-            --paper: #F6F7F2;    /* off-white background */
-            --lilac: #A78BFA;    /* accent */
-            --coral: #F28D7D;    /* accent */
-            --white: #FFFFFF;
-            --muted: #5C6E67;    /* muted body text */
-            --line: #E2E6DF;     /* hairlines */
-            --shadow: 0 20px 50px -20px rgba(15, 61, 52, 0.28);
-            --shadow-sm: 0 8px 24px -12px rgba(15, 61, 52, 0.25);
-            --radius: 22px;
+            color-scheme: dark;
+            --page: #11141a; --card1: #232833; --card2: #1a1e27; --hl: rgba(255,255,255,.05); --sh: rgba(0,0,0,.6); --edge: rgba(255,255,255,.07);
+            --ink: #f3f5f9; --ink2: #949cae; --inkT: #7d8598; --ink3: #596174; --line: rgba(255,255,255,.07);
+            --btn: #ff9a4a; --btnink: #20140a; --acc: #ff9a4a; --accink: #20140a; --ok: #5fd39a; --warn: #ff8a6b; --well: #0c0e13;
+            --p-green: rgba(95,211,154,.15); --t-green: #6fdca6; --p-purple: rgba(160,135,255,.18); --t-purple: #b6a2ff; --p-blue: rgba(93,160,255,.16); --t-blue: #7fb4ff;
+            --glass: rgba(38,43,56,.62); --glassline: rgba(255,255,255,.13);
+            --bezel: #06080c;
+        }
+        :root[data-theme="light"] {
+            color-scheme: light;
+            --page: #eef0f3; --card1: #fdfdfe; --card2: #f1f3f6; --hl: rgba(255,255,255,.95); --sh: rgba(150,159,178,.36); --edge: rgba(255,255,255,.75);
+            --ink: #1b2130; --ink2: #636c7e; --inkT: #7c8596; --ink3: #aab1bd; --line: rgba(27,33,48,.07);
+            --btn: #1b2130; --btnink: #fff; --acc: #5876ee; --accink: #fff; --ok: #2fa56f; --warn: #e2674f; --well: #e6e9ee;
+            --p-green: #e2f4e9; --t-green: #35a56d; --p-purple: #ece7fc; --t-purple: #8468de; --p-blue: #e3eefc; --t-blue: #4a8be0;
+            --glass: rgba(255,255,255,.62); --glassline: rgba(255,255,255,.9);
+            --bezel: #0b0e14;
+        }
+        :root {
+            --radius: 26px; --radius-sm: 18px;
+            --card: linear-gradient(150deg, var(--card1), var(--card2));
+            --raise: -5px -6px 14px var(--hl), 8px 12px 24px var(--sh), inset 0 0 0 1px var(--edge);
+            --raise-sm: -3px -3px 8px var(--hl), 4px 6px 12px var(--sh), inset 0 0 0 1px var(--edge);
+            --inset: inset 2px 3px 6px var(--sh), inset -2px -2px 5px var(--hl);
+            --font: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: var(--paper);
-            color: var(--ink);
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        h1, h2, h3, .display { font-family: 'Fraunces', Georgia, 'Times New Roman', serif; }
-
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+        body { font-family: var(--font); background: var(--page); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+        h1, h2, h3, .display { font-family: var(--font); font-weight: 800; letter-spacing: -0.03em; }
+        h1, h2 { text-wrap: balance; }
         a { color: inherit; }
-
+        img, video { max-width: 100%; height: auto; }
+        picture { display: block; }
         .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-        /* ---------- Buttons ---------- */
-        .btn {
-            display: inline-flex; align-items: center; gap: 10px;
-            padding: 14px 24px; border-radius: 14px;
-            font-weight: 600; font-size: 16px; text-decoration: none;
-            transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
-            cursor: pointer; border: none;
-        }
-        .btn-primary { background: var(--ink); color: var(--paper); box-shadow: var(--shadow-sm); }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
-        .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
-        .btn-ghost:hover { border-color: var(--sage); background: rgba(123,174,159,.08); }
-        .btn .apple { width: 20px; height: 20px; fill: currentColor; }
-        .btn small { display:block; font-size: 11px; font-weight: 500; opacity:.75; line-height:1; margin-bottom:2px; }
-        .btn .store-txt { font-size: 17px; font-weight: 600; line-height:1; }
+        /* two-tone titles: dark first line, grey second line (as in the app: "Family / two at home") */
+        .tt span, h1 .em, h2 .em { display: block; color: var(--inkT); font-style: normal; }
 
-        /* ---------- Header ---------- */
-        header.site {
-            position: sticky; top: 0; z-index: 50;
-            background: rgba(246, 247, 242, 0.82);
-            backdrop-filter: saturate(140%) blur(12px);
-            border-bottom: 1px solid var(--line);
-        }
-        .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
-        .brand img { height: 34px; display: block; }
-        .nav-links { display: flex; align-items: center; gap: 30px; }
-        .nav-links a { text-decoration: none; font-weight: 500; font-size: 15px; color: var(--muted); transition: color .15s; }
-        .nav-links a:hover { color: var(--ink); }
-        .nav-cta { padding: 10px 18px; border-radius: 12px; background: var(--ink); color: var(--paper) !important; font-weight: 600; }
-        .nav-cta:hover { color: var(--paper); }
+        /* ---------- Buttons: pills ---------- */
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; min-width: 208px; padding: 0 var(--s4, 32px); border-radius: 999px; font-family: var(--font); font-weight: 700; font-size: 16px; line-height: 1.1; text-decoration: none; border: 0; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease; }
+        .btn-primary { background: var(--btn); color: var(--btnink); box-shadow: 0 8px 16px -6px color-mix(in srgb, var(--btn) 55%, transparent); text-align: left; }
+        .btn-primary:hover { transform: translateY(-2px); }
+        .btn-ghost { background: var(--well); color: var(--ink); box-shadow: var(--inset); text-align: center; }
+        .btn-ghost:hover { transform: translateY(-2px); }
+        .btn .apple { width: 20px; height: 20px; fill: currentColor; }
+        .btn small { display: block; font-size: 11px; font-weight: 600; opacity: .8; line-height: 1; margin-bottom: 2px; }
+        .btn .store-txt { font-size: 17px; font-weight: 800; line-height: 1; }
+        :focus-visible { outline: 3px solid var(--acc); outline-offset: 3px; border-radius: 12px; }
+
+        /* ---------- Header: glass bar ---------- */
+        header.site { position: sticky; top: 0; z-index: 50; background: var(--glass); -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6); border-bottom: 1px solid var(--glassline); box-shadow: 0 10px 24px -16px var(--sh); }
+        .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+        .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+        .brand .brand-q { height: 40px; width: auto; display: block; }
+        .brand .brand-word { font-family: var(--font); font-weight: 800; font-size: 26px; letter-spacing: -0.03em; line-height: 1; color: var(--ink); }
+        .nav-links { display: flex; align-items: center; gap: 28px; }
+        .nav-links a, .nav a.back { text-decoration: none; font-weight: 600; font-size: 15px; color: var(--ink2); transition: color .15s; }
+        .nav-links a:hover, .nav a.back:hover { color: var(--ink); }
+        .nav-links a.nav-ask { color: var(--ink); font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+        .nav-ask .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 22%, transparent); }
+        .nav-links a.nav-cta { padding: 10px 20px; border-radius: 999px; background: var(--btn); color: var(--btnink); font-weight: 700; }
         @media (max-width: 760px) { .nav-links a:not(.nav-cta) { display: none; } }
+
+        /* ---------- Footer ---------- */
+        footer.site { border-top: 1px solid var(--line); padding: 64px 0 32px; color: var(--ink2); font-size: 14px; }
+        footer.site .foot { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; flex-wrap: wrap; }
+        footer.site .foot .tag { max-width: 24em; margin-top: 14px; font-size: 15px; color: var(--ink2); }
+        footer.site .foot-links { display: flex; gap: 48px; flex-wrap: wrap; }
+        footer.site .foot-col h4 { font-weight: 800; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); margin-bottom: 14px; }
+        footer.site .foot-col a { display: block; margin: 0 0 10px; color: var(--ink2); text-decoration: none; font-size: 15px; font-weight: 500; transition: color .15s; }
+        footer.site .foot-col a:hover, footer.site .foot-bottom a:hover { color: var(--ink); }
+        footer.site .foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink2); }
+        footer.site .foot-bottom a { color: var(--ink2); text-decoration: none; }
+        @media (max-width: 600px) { footer.site .foot { flex-direction: column; } .brand .brand-word { font-size: 24px; } .brand .brand-q { height: 34px; } }
+
+        /* ---------- FAQ cards (index + support) ---------- */
+        details.faq { background: var(--card); border-radius: var(--radius-sm); margin-bottom: 14px; overflow: hidden; box-shadow: var(--raise-sm); }
+        details.faq[open] { box-shadow: var(--raise); }
+        details.faq summary { list-style: none; cursor: pointer; padding: 20px 24px; font-size: 17px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 16px; color: var(--ink); }
+        details.faq summary::-webkit-details-marker { display: none; }
+        details.faq .ans, details.faq .body { padding: 0 24px 22px; color: var(--ink2); font-size: 16px; }
+
+        :root { --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; --s6: 64px; --s7: 96px; --t-sm: 14px; --t-body: 16px; --t-lede: 18px; --t-h2: clamp(30px, 4.2vw, 46px); --sec: clamp(56px, 8vw, 96px); }
 
         /* ---------- Hero ---------- */
         .hero { position: relative; overflow: hidden; }
-        .hero-illu {
-            position: absolute; inset: 0; z-index: 0;
-            background: url('assets/hero-illustration.png') center 30% / cover no-repeat;
-            opacity: .5;
-            -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.35) 55%, rgba(0,0,0,0) 92%);
-                    mask-image: linear-gradient(180deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.35) 55%, rgba(0,0,0,0) 92%);
-        }
-        .hero-inner {
-            position: relative; z-index: 1;
-            display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center;
-            padding: 84px 0 96px;
-        }
-        .eyebrow {
-            display: inline-flex; align-items: center; gap: 8px;
-            font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
-            color: var(--green); background: rgba(123,174,159,.16);
-            padding: 7px 14px; border-radius: 999px; margin-bottom: 22px;
-        }
-        .hero h1 {
-            font-size: clamp(42px, 6vw, 68px); font-weight: 500; line-height: 1.02;
-            letter-spacing: -0.015em; margin-bottom: 20px;
-        }
-        .hero h1 .em { color: var(--green); font-style: italic; }
-        .hero .lede { font-size: 19px; color: var(--muted); max-width: 30em; margin-bottom: 32px; }
+        .hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; padding: 56px 0 96px; }
+        .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink2); background: var(--well); box-shadow: var(--inset); padding: 8px 16px; border-radius: 999px; margin-bottom: 22px; }
+        .hero h1 { font-size: clamp(44px, 6.4vw, 76px); font-weight: 800; line-height: 1.02; letter-spacing: -0.035em; margin-bottom: 20px; }
+        .hero .lede { font-size: 19px; font-weight: 500; color: var(--ink2); max-width: 30em; margin-bottom: 28px; }
         .hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-        .hero-note { margin-top: 18px; font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
-        .hero-note svg { width: 16px; height: 16px; fill: var(--sage); }
-
+        .hero-actions .btn { width: 232px; height: 56px; padding: 0 var(--s3); }
+        .hero-note { margin-top: 18px; font-size: 14px; font-weight: 600; color: var(--ink2); display: flex; align-items: center; gap: 8px; }
+        .hero-note svg { width: 16px; height: 16px; fill: var(--ok); flex: none; }
+        .typed-ask { margin: 0 0 var(--s3); max-width: 30em; }
+        .typed-label { display: block; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); margin-bottom: 8px; }
+        .typed-box { display: flex; align-items: center; min-height: 58px; padding: 0 22px; background: var(--card); border-radius: 29px; box-shadow: var(--raise); font-size: 16px; font-weight: 600; color: var(--ink); transition: opacity .5s ease; }
+        .typed-box.fade { opacity: 0; }
+        .caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 2px; background: var(--acc); animation: blink 1s steps(1) infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
         @media (max-width: 900px) {
-            .hero-inner { grid-template-columns: 1fr; gap: 40px; padding: 56px 0 64px; text-align: center; }
+            .hero-inner { grid-template-columns: 1fr; gap: 40px; padding: 40px 0 64px; text-align: center; }
             .hero .lede { margin-left: auto; margin-right: auto; }
             .hero-actions, .hero-note { justify-content: center; }
-            .hero-illu { opacity: .32; }
+            .typed-ask { margin-left: auto; margin-right: auto; text-align: left; }
         }
+        html:not(.hero-A) .hv-A, html.hero-A .hv-B { display: none; }
+        html.hero-pending .hero h1, html.hero-pending .hero .lede { visibility: hidden; }
 
-        /* ---------- Phone device ---------- */
+        /* ---------- Phones: the app screen, in a thin bezel ---------- */
+        .phone { position: relative; width: 100%; max-width: 280px; margin: 0 auto; border: 8px solid var(--bezel); border-radius: 44px; overflow: hidden; background: var(--bezel); box-shadow: 0 0 0 1.5px #343a47, 0 30px 50px -22px var(--sh), 0 10px 20px -10px var(--sh); }
+        .phone.lg { max-width: 300px; }
+        .phone img { display: block; width: 100%; height: auto; }
+        .phone .stack-item { opacity: 0; transition: opacity .8s ease; }
+        .phone .stack-item.on, .phone .stack-item:first-child { opacity: 1; }
+        .phone .stack-item:not(:first-child) { position: absolute; inset: 0; }
+        .phone.js .stack-item:first-child:not(.on) { opacity: 0; }
+
+        /* ---------- Screen sequence: a phone frame that plays 2-4 screens on a loop ----------
+           Markup: <div class="phone seq"><div class="seq-stage"> <img class="seq-s"> <img class="seq-s" data-in="push|sheet|fade" data-dur="3000"> ... </div></div>
+           First image holds the layout (always in flow); later ones stack on it. data-in = how that screen ENTERS (push = from the right, sheet = rises
+           from the bottom, fade = cross-fade). To swap a picture, replace the file (same name). Without JS, or with reduced motion, the first screen is a still. ---------- */
+        .seq-stage { position: relative; container-type: inline-size; transform-origin: 0 0; }
+        .seq-s { position: relative; display: block; width: 100%; height: auto; }
+        .seq .seq-s:not(:first-child) { position: absolute; inset: 0; }
+        .seq.js .seq-s { opacity: 0; will-change: transform, opacity; transition: opacity .7s ease, transform .7s cubic-bezier(.32,.72,0,1); }
+        .seq.js .seq-s[data-in="push"] { transform: translate3d(100%,0,0); opacity: 1; }
+        .seq.js .seq-s[data-in="sheet"] { transform: translate3d(0,100%,0); opacity: 1; transition-duration: .8s; }
+        /* slide = "another phone": the whole screen slides across with a short gap, and the old one leaves the other way */
+        .seq.js .seq-s[data-in="slide"] { transform: translate3d(108%,0,0); opacity: 1; transition-duration: 1s; }
+        .seq.js .seq-s.on, .seq.js .seq-s[data-in].on { opacity: 1; transform: none; }
+        .seq.js .seq-s.under, .seq.js .seq-s[data-in].on.under { transform: translate3d(-22%,0,0); }
+        .seq.js .seq-s.out, .seq.js .seq-s[data-in].on.out { transform: translate3d(-108%,0,0); transition-duration: 1s; }
+        .seq-label { text-align: center; margin: 18px 0 0; transition: opacity .25s ease; }
+        .seq-label.swap { opacity: 0; }
+        .seq.js .seq-s.snap, .seq.js .seq-stage.snap, .seq.snap .seq-type * { transition: none !important; }
+        .seq:not(.js) .seq-type { display: none; }
+        /* typed ask, drawn over the Ask field of the first screen: all positions are percentages of the frame, so they hold at every width */
+        .seq-type { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+        .seq-patch { position: absolute; left: 14.4%; width: 58.7%; top: 81.8%; height: 4%; opacity: 0; transition: opacity .15s ease;
+            background: linear-gradient(90deg, #232732, #1c202b); /* the field's own fill, sampled from the picture, so the placeholder does not show */ }
+        .seq-clip { position: absolute; left: 16.4%; width: 55.6%; top: 81.8%; height: 4%; overflow: hidden; opacity: 0; }
+        .seq-type.on .seq-patch, .seq-type.on .seq-clip { opacity: 1; }
+        .seq-line { position: absolute; left: 0; top: 0; height: 100%; display: flex; align-items: center; white-space: nowrap; font: 500 3.95cqw/1 var(--font); color: var(--ink); will-change: transform; }
+        .seq-send { position: absolute; left: 78.3%; top: 81.2%; width: 11.5%; aspect-ratio: 1; border-radius: 50%; background: rgba(0,0,0,.28); box-shadow: 0 0 0 1.4cqw rgba(255,154,74,.38); opacity: 0; transform: scale(.9); transition: opacity .08s ease, transform .08s ease; }
+        .seq-type.press .seq-send { opacity: 1; transform: scale(.94); }
+        .seq-caret { display: inline-block; width: .12em; height: 1.2em; margin-left: .08em; background: var(--acc); border-radius: 1px; animation: seqblink 1s steps(1) infinite; }
+        /* the loupe: an enlarged copy of the ask field (same picture, cropped to the capsule) that lifts out of the phone while the ask is typed.
+           Everything inside is placed in percentages of the crop (1098x200 px of the 1170 px original; x from 36, y from 2020). */
+        .seq-wrap { position: relative; width: 100%; max-width: 280px; margin: 0 auto; container-type: inline-size; }
+        .seq-wrap > .phone { max-width: none; }
+        .seq-dim { position: absolute; inset: 0; background: rgba(6,8,12,.55); opacity: 0; transition: opacity .3s ease; }
+        .seq-wrap.lift .seq-dim { opacity: 1; }
+        .seq-loupe { --m: 1.9; --dx: 0px; position: absolute; z-index: 6; left: 50%; top: calc((100% - 16px) * .8373 + 8px); width: min(calc((100cqw - 16px) * .9385 * var(--m)), calc(100vw - 24px)); aspect-ratio: 1098 / 200;
+            container-type: inline-size; border-radius: 9.2% / 50%; overflow: hidden; pointer-events: none; opacity: 0;
+            transform: translate(calc(-50% + var(--dx)), -50%) scale(.526); transition: transform .3s cubic-bezier(.4,0,.2,1), opacity .2s ease;
+            box-shadow: 0 24px 48px -6px var(--sh), 0 0 0 1px var(--edge); }
+        .seq-wrap.lift .seq-loupe { opacity: 1; transform: translate(calc(-50% + var(--dx)), -50%) scale(1); transition-duration: .35s, .12s; }
+        .seq-loupe img { display: block; width: 100%; height: 100%; }
+        .seq-loupe .seq-patch { left: 12%; width: 62.6%; top: 25.5%; height: 50.5%; }
+        .seq-loupe .seq-clip { left: 14.2%; width: 59.2%; top: 25.5%; height: 50.5%; }
+        .seq-wrap.typing .seq-loupe .seq-patch, .seq-wrap.typing .seq-loupe .seq-clip { opacity: 1; }
+        .seq-loupe .seq-line { font-size: 4.21cqw; }
+        .seq-loupe .seq-send { left: 85.7%; top: 18%; width: 12.25%; }
+        .seq-wrap.press .seq-loupe .seq-send { opacity: 1; transform: scale(.94); }
+        .seq-wrap.snap .seq-loupe, .seq-wrap.snap .seq-dim { transition: none !important; }
+        .seq-wrap:not(.js) .seq-loupe, .seq-wrap:not(.js) .seq-dim { display: none; }
+        @media (prefers-reduced-motion: reduce) { .seq-loupe, .seq-dim { display: none; } }
+        @supports not (width: 1cqw) { .seq-loupe { display: none; } }
+        @keyframes seqblink { 50% { opacity: 0; } }
+        @supports not (width: 1cqw) { .seq-type { display: none; } }
+        @media (prefers-reduced-motion: reduce) { .seq-type { display: none; } }
         .device-col { display: flex; justify-content: center; }
-        .device {
-            width: 300px; max-width: 82vw; aspect-ratio: 300 / 620;
-            background: #10231d; border-radius: 44px; padding: 12px;
-            box-shadow: var(--shadow); position: relative;
-        }
-        .device .notch {
-            position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
-            width: 116px; height: 26px; background: #10231d; border-radius: 0 0 16px 16px; z-index: 3;
-        }
-        .screen {
-            width: 100%; height: 100%; border-radius: 33px; overflow: hidden;
-            background: var(--paper); display: flex; flex-direction: column; position: relative;
-        }
-        .screen .statusbar { height: 30px; display:flex; align-items:center; justify-content:space-between; padding: 6px 22px 0; font-size: 12px; font-weight: 600; color: var(--ink); }
-        .map-area { position: relative; flex: 1 1 auto; min-height: 0; }
-        .map-area svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-        .mini-logo { position: absolute; top: 10px; left: 14px; display:flex; align-items:center; gap:6px; z-index:2; }
-        .mini-logo img { height: 20px; }
-        .pin {
-            position: absolute; z-index: 2; transform: translate(-50%, -100%);
-            display: flex; flex-direction: column; align-items: center;
-        }
-        .pin .dot {
-            width: 34px; height: 34px; border-radius: 50%; color: #fff;
-            display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;
-            box-shadow: 0 6px 14px -4px rgba(0,0,0,.45); border: 2.5px solid #fff;
-        }
-        .pin .stem { width: 3px; height: 8px; background: #fff; margin-top: -1px; border-radius: 2px; box-shadow: 0 2px 4px rgba(0,0,0,.2); }
-
-        .sheet {
-            background: var(--white); border-radius: 22px 22px 33px 33px; margin-top: -22px; z-index: 4; position: relative;
-            padding: 12px 16px 8px; box-shadow: 0 -8px 24px -16px rgba(15,61,52,.3);
-        }
-        .grabber { width: 38px; height: 5px; border-radius: 3px; background: #E2E6DF; margin: 0 auto 10px; }
-        .sheet-head { display:flex; align-items:center; justify-content:space-between; margin-bottom: 10px; }
-        .sheet-head b { font-size: 15px; }
-        .chip { font-size: 10px; font-weight: 600; color: var(--green); background: rgba(123,174,159,.18); padding: 4px 9px; border-radius: 999px; }
-        .m-row { display:flex; align-items:center; gap: 10px; padding: 7px 0; }
-        .m-av { width: 30px; height: 30px; border-radius: 50%; color:#fff; font-size: 11px; font-weight: 700; display:flex; align-items:center; justify-content:center; flex: 0 0 auto; }
-        .m-name { font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.15; }
-        .m-sub { font-size: 11px; color: var(--muted); line-height: 1.2; }
-        .m-bat { margin-left: auto; font-size: 11px; font-weight: 600; color: var(--muted); }
-        .m-bat.low { color: var(--coral); }
-        .tabbar { display:flex; align-items:center; justify-content: space-around; padding: 8px 6px 4px; }
-        .tab { display:flex; flex-direction:column; align-items:center; gap:3px; font-size: 9px; color: #9AA6A0; font-weight: 500; }
-        .tab svg { width: 18px; height: 18px; fill: #9AA6A0; }
-        .tab.active { color: var(--green); } .tab.active svg { fill: var(--green); }
-        .tab.center svg { width: 40px; height: 40px; margin-top: -14px; fill: var(--green); }
+        .hero-phones { position: relative; width: 100%; max-width: 300px; margin: 0 auto; }
+        .hero-phones .hero-stack { position: relative; z-index: 3; }
+        .hero-art { position: absolute; z-index: 0; width: 480px; max-width: none; left: 50%; bottom: -120px; transform: translateX(-50%); pointer-events: none; }
+        .side-phone { position: absolute; width: 200px; border: 8px solid var(--bezel); border-radius: 40px; overflow: hidden; background: var(--bezel); box-shadow: 0 0 0 1.5px #343a47, 0 30px 50px -20px var(--sh); z-index: 1; top: 40px; }
+        .side-phone img { display: block; width: 100%; height: auto; }
+        .side-phone.sl { left: -125px; transform: rotate(-9deg); }
+        .side-phone.sr { right: -135px; transform: rotate(9deg); top: 70px; }
+        @media (max-width: 1100px) { .side-phone { display: none; } }
+        @media (min-width: 1101px) { .hero .lede, .typed-ask { max-width: 470px; } }
+        .hero-dots { display: flex; justify-content: center; gap: 8px; margin-top: var(--s2); position: relative; z-index: 3; }
+        .hero-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink3); transition: transform .3s, background .3s; }
+        .hero-dots i.on { background: var(--ink); transform: scale(1.25); }
+        @media (max-width: 900px) { .hero-art { width: 340px; bottom: -70px; } }
+        .stage-art { display: block; width: min(460px, 80%); height: auto; margin: 0 auto var(--s2); }
 
         /* ---------- Section scaffolding ---------- */
-        section { padding: 72px 0; }
+        section { padding: var(--sec) 0; }
         .sec-head { text-align: center; max-width: 640px; margin: 0 auto 52px; }
-        .sec-head .kicker { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--sage); margin-bottom: 14px; }
-        .sec-head h2 { font-size: clamp(30px, 4.4vw, 46px); font-weight: 500; letter-spacing: -0.01em; line-height: 1.08; }
-        .sec-head p { font-size: 18px; color: var(--muted); margin-top: 16px; }
-
-        /* ---------- Feature icon tiles ---------- */
-        .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-        @media (max-width: 860px) { .features { grid-template-columns: repeat(2, 1fr); } }
-        @media (max-width: 540px) { .features { grid-template-columns: 1fr; } }
-        .fcard {
-            background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
-            padding: 30px 26px; transition: transform .18s, box-shadow .18s;
-        }
-        .fcard:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-        .tile {
-            width: 54px; height: 54px; border-radius: 16px; background: var(--cream);
-            display: flex; align-items: center; justify-content: center; margin-bottom: 18px;
-        }
-        .tile svg { width: 28px; height: 28px; fill: none; stroke: var(--green); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-        .fcard h3 { font-size: 20px; font-weight: 600; margin-bottom: 8px; letter-spacing: -0.01em; }
-        .fcard p { font-size: 15px; color: var(--muted); }
-
-        /* ---------- Alternating detail rows ---------- */
-        .detail { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+        .kicker { font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); margin-bottom: 14px; }
+        .sec-head h2, .detail h2, .final h2, .band h2, .ask-copy h2 { font-size: var(--t-h2); line-height: 1.06; }
+        .detail p.d-lede, .sec-head p, .final p { font-size: var(--t-lede); font-weight: 500; color: var(--ink2); }
+        .detail { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 72px); align-items: center; }
         .detail.rev .detail-media { order: -1; }
         @media (max-width: 880px) { .detail { grid-template-columns: 1fr; gap: 32px; } .detail.rev .detail-media { order: 0; } }
-        .detail .kicker { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--sage); margin-bottom: 14px; }
-        .detail h2 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 500; letter-spacing: -0.01em; line-height: 1.1; margin-bottom: 18px; }
-        .detail p.d-lede { font-size: 17px; color: var(--muted); margin-bottom: 22px; }
+        .detail h2 { margin-bottom: 18px; }
+        .detail p.d-lede { margin-bottom: 22px; }
+        .detail-copy { max-width: 34em; }
         .checks { list-style: none; display: flex; flex-direction: column; gap: 14px; }
         .checks li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; }
-        .checks .ck { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%; background: rgba(123,174,159,.2); display:flex; align-items:center; justify-content:center; margin-top: 1px; }
-        .checks .ck svg { width: 13px; height: 13px; stroke: var(--green); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-        .checks b { font-weight: 600; }
-        .checks span.sub { color: var(--muted); font-weight: 400; }
+        .checks .ck { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: var(--p-green); display: flex; align-items: center; justify-content: center; margin-top: 0; }
+        .checks .ck svg { width: 13px; height: 13px; stroke: var(--t-green); stroke-width: 2.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+        .checks b { font-weight: 700; }
+        .checks span.sub { color: var(--ink2); font-weight: 500; }
+        .fine { margin-top: 16px; font-size: 14px; font-weight: 500; color: var(--ink2); }
+        .lock-line { margin-top: var(--s3); font-size: 16px; color: var(--ink2); }
+        .lock-line b { color: var(--ink); font-weight: 700; }
+        .detail-media .phone + .phone { margin-top: var(--s3); }
 
-        /* media cards inside detail rows */
-        .media-card {
-            background: var(--white); border: 1px solid var(--line); border-radius: 26px;
-            padding: 24px; box-shadow: var(--shadow-sm);
-        }
-        .media-card.tinted { background: linear-gradient(160deg, #EFF3EC 0%, #E7EFE9 100%); }
-        .ui-row { display:flex; align-items:center; gap: 12px; background: var(--white); border:1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
-        .ui-row:last-child { margin-bottom: 0; }
-        .ui-ico { width: 40px; height: 40px; border-radius: 12px; background: var(--cream); display:flex; align-items:center; justify-content:center; flex:0 0 auto; }
-        .ui-ico svg { width: 22px; height: 22px; stroke: var(--green); fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
-        .ui-ico.coral { background: rgba(242,141,125,.18); } .ui-ico.coral svg { stroke: var(--coral); }
-        .ui-ico.lilac { background: rgba(167,139,250,.18); } .ui-ico.lilac svg { stroke: #7C5CD6; }
-        .ui-txt b { display:block; font-size: 15px; }
-        .ui-txt span { font-size: 13px; color: var(--muted); }
-        .ui-pill { margin-left:auto; font-size: 12px; font-weight:600; padding: 5px 12px; border-radius: 999px; background: rgba(123,174,159,.18); color: var(--green); white-space: nowrap; }
-        .ui-pill.warn { background: rgba(242,141,125,.16); color: #C9503C; }
-        .bar { height: 8px; border-radius: 999px; background: #EAEEE8; overflow: hidden; margin-top: 6px; }
-        .bar > i { display:block; height:100%; border-radius: 999px; background: var(--green); }
-
-        /* ---------- Privacy band ---------- */
-        .band { background: var(--ink); color: var(--paper); border-radius: 32px; padding: 56px; text-align: center; }
-        .band h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 500; letter-spacing: -0.01em; margin-bottom: 16px; color: #fff; }
-        .band p { font-size: 18px; color: rgba(246,247,242,.78); max-width: 640px; margin: 0 auto 28px; }
-        .band .pill-row { display:flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-        .band .p-pill { display:inline-flex; align-items:center; gap:8px; font-size: 14px; font-weight: 500; color: #DCE7E0; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); padding: 9px 16px; border-radius: 999px; }
-        .band .p-pill svg { width: 16px; height: 16px; stroke: var(--sage); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
-        .band a.plink { color: var(--sage); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(123,174,159,.4); }
-
-        /* ---------- Screenshot gallery ---------- */
-        .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-        @media (max-width: 780px) { .shots { grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; } }
-        .shot-frame {
-            aspect-ratio: 300 / 640; border-radius: 34px; overflow: hidden;
-            background: linear-gradient(160deg, #EFF3EC, #E4EDE6);
-            border: 10px solid #10231d; box-shadow: var(--shadow);
-            display:flex; align-items:center; justify-content:center; position: relative;
-        }
-        .shot-frame img { width: 100%; height: 100%; object-fit: cover; display:block; }
-        .shot-frame .placeholder { text-align:center; color: var(--sage); padding: 20px; }
-        .shot-frame .placeholder svg { width: 40px; height: 40px; stroke: var(--sage); fill:none; stroke-width:1.6; margin-bottom: 10px; }
-        .shot-frame .placeholder small { display:block; font-size: 12px; color: var(--muted); }
-        .shot-cap { text-align: center; font-size: 14px; font-weight: 600; color: var(--ink); margin-top: 16px; }
-
-        /* ---------- Final CTA ---------- */
-        .final { text-align:center; }
-        .final h2 { font-size: clamp(32px, 5vw, 54px); font-weight: 500; letter-spacing: -0.015em; line-height: 1.05; margin-bottom: 20px; }
-        .final p { font-size: 19px; color: var(--muted); max-width: 34em; margin: 0 auto 32px; }
-
-        /* ---------- Footer ---------- */
-        footer.site { border-top: 1px solid var(--line); padding: 52px 0 40px; margin-top: 24px; }
-        .foot { display:flex; justify-content: space-between; align-items: flex-start; gap: 32px; flex-wrap: wrap; }
-        .foot img { height: 30px; margin-bottom: 14px; }
-        .foot .tag { font-size: 14px; color: var(--muted); max-width: 22em; }
-        .foot-links { display:flex; gap: 40px; flex-wrap: wrap; }
-        .foot-col h4 { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--sage); margin-bottom: 14px; font-family: 'Inter', sans-serif; font-weight: 700; }
-        .foot-col a { display:block; text-decoration:none; color: var(--muted); font-size: 15px; margin-bottom: 10px; transition: color .15s; }
-        .foot-col a:hover { color: var(--ink); }
-        .foot-bottom { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 24px; display:flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
-        /* ---------- 2026-09 refresh: real screenshots, Usage, gallery ---------- */
-        .device .screen img.shot { width: 100%; flex: 1 1 auto; min-height: 0; object-fit: cover; object-position: top center; display: block; }
-        .features.four { grid-template-columns: repeat(4, 1fr); }
-        @media (max-width: 1000px) { .features.four { grid-template-columns: repeat(3, 1fr); } }
-        @media (max-width: 860px) { .features.four { grid-template-columns: repeat(2, 1fr); } }
-        @media (max-width: 540px) { .features.four { grid-template-columns: 1fr; } }
-        .media-card.photo { padding: 0; overflow: hidden; background: #10231d; border-color: #10231d; }
-        .media-card.photo img { width: 100%; height: auto; display: block; }
-        .media-card.photo.light { background: var(--white); border-color: var(--line); }
-        .media-card.photo + .media-card.photo { margin-top: 16px; }
-        .media-card.mini { margin-top: 26px; }
-        .media-card .inner-img { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); margin-bottom: 12px; }
-        .media-card .inner-img img { width: 100%; height: auto; display: block; }
-        .new-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: var(--green); padding: 5px 11px; border-radius: 999px; margin-left: 10px; vertical-align: middle; }
-        .release { display: grid; grid-template-columns: 1.1fr 1.6fr; gap: 40px; align-items: center; background: linear-gradient(160deg, #EFF3EC 0%, #E7EFE9 100%); border: 1px solid var(--line); border-radius: 32px; padding: 44px 48px; margin-top: 56px; }
-        .release h3 { font-size: clamp(24px, 3vw, 32px); font-weight: 500; letter-spacing: -0.01em; line-height: 1.12; margin-bottom: 10px; }
-        .release .ver { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--sage); margin-bottom: 12px; }
-        .release p { color: var(--muted); font-size: 16px; }
-        .release ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; }
-        .release li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
-        .release li b { display: block; font-weight: 600; margin-bottom: 2px; }
-        .release li span { color: var(--muted); font-size: 14px; }
-        @media (max-width: 880px) { .release { grid-template-columns: 1fr; padding: 32px 26px; } .release ul { grid-template-columns: 1fr; } }
-        .gallery-wrap { position: relative; }
-        .gallery { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px max(24px, calc((100vw - 1120px) / 2)) 28px; scroll-padding-left: max(24px, calc((100vw - 1120px) / 2)); -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: var(--sage) transparent; }
-        .gallery > figure { flex: 0 0 272px; scroll-snap-align: start; margin: 0; }
-        .gallery img { width: 100%; height: auto; display: block; border-radius: 26px; box-shadow: var(--shadow); background: #0F3D34; }
-        .gallery figcaption { text-align: center; font-size: 14px; font-weight: 600; margin-top: 14px; }
-        .gallery-hint { text-align: center; font-size: 13px; color: var(--muted); margin-top: 4px; }
-
-        /* ---------- 2026-11 story refresh ---------- */
-        .fine { margin-top: 16px; font-size: 14px; color: var(--muted); }
-        .faq-wrap { max-width: 760px; }
-        details.faq { background: var(--white); border: 1px solid var(--line); border-radius: 16px; margin-bottom: 12px; overflow: hidden; }
-        details.faq summary { list-style: none; cursor: pointer; padding: 20px 24px; font-size: 17px; font-weight: 600; display: flex; justify-content: space-between; gap: 16px; }
-        details.faq summary::-webkit-details-marker { display: none; }
-        details.faq[open] .chev { transform: rotate(45deg); }
-        .chev { color: var(--green); font-size: 22px; line-height: 1; transition: transform .15s; }
-        details.faq .ans { padding: 0 24px 20px; color: var(--muted); font-size: 16px; }
-
-        /* =====================================================================
-           2026-11 design pass (round 2). Scales, parallax stage, phones, buttons.
-           Loaded last so it refines the base styles above. Brand colours and
-           Fraunces / Inter unchanged.
-           ===================================================================== */
-        :root {
-            /* spacing scale (8px base) */
-            --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; --s6: 64px; --s7: 96px;
-            /* type scale */
-            --t-sm: 14px; --t-body: 16px; --t-lede: 18px;
-            --t-h3: 20px; --t-h2: clamp(30px, 4vw, 44px); --t-h1: clamp(42px, 6vw, 68px);
-            --sec: clamp(56px, 8vw, 96px);
-        }
-        body { background: var(--paper); }
-        section { padding: var(--sec) 0; }
-        .sec-head h2, .detail h2, .final h2 { font-size: var(--t-h2); line-height: 1.1; }
-        .detail p.d-lede, .sec-head p, .final p { font-size: var(--t-lede); }
-        .checks li { font-size: var(--t-body); }
-        .detail { gap: clamp(32px, 6vw, 72px); }
-        .detail-copy { max-width: 34em; }
-
-        /* ---------- Parallax stage (fixed behind everything) ---------- */
-        .bg-stage { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; contain: strict; }
-        .bg-layer { position: absolute; inset: -8% 0; opacity: 0; will-change: transform, opacity; transform: translate3d(0,0,0); }
-        .bg-family {
-            opacity: 1;
-            background: url('assets/hero-illustration.jpg') center 30% / cover no-repeat;
-            -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.2) 60%, rgba(0,0,0,0) 95%);
-                    mask-image: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.2) 60%, rgba(0,0,0,0) 95%);
-        }
-        .bg-layer svg { width: 100%; height: 100%; display: block; }
-        .bg-warm { background: radial-gradient(60% 50% at 80% 20%, rgba(234,219,200,.75), rgba(234,219,200,0) 70%), radial-gradient(50% 40% at 10% 80%, rgba(123,174,159,.22), rgba(123,174,159,0) 70%); }
-        .hero { overflow: visible; }
-
-        @keyframes bgFamily { 0% { opacity: 1; transform: translate3d(0,0,0) scale(1); } 9% { opacity: 0; transform: translate3d(0,-4vh,0) scale(1.05); } 100% { opacity: 0; transform: translate3d(0,-4vh,0) scale(1.05); } }
-        @keyframes bgMap { 0%,5% { opacity: 0; transform: translate3d(0,6vh,0) scale(1.06); } 10% { opacity: .7; } 42% { opacity: .7; transform: translate3d(0,-5vh,0) scale(1); } 52%,100% { opacity: 0; transform: translate3d(0,-7vh,0) scale(1); } }
-        @keyframes bgRings { 0%,42% { opacity: 0; transform: translate3d(0,5vh,0) scale(.96); } 52% { opacity: .85; } 72% { opacity: .85; transform: translate3d(0,-4vh,0) scale(1.03); } 80%,100% { opacity: 0; transform: translate3d(0,-5vh,0) scale(1.04); } }
-        @keyframes bgWarm { 0%,72% { opacity: 0; transform: translate3d(0,4vh,0); } 84%,100% { opacity: 1; transform: translate3d(0,-2vh,0); } }
-        @supports (animation-timeline: scroll()) {
-            .bg-layer { animation-timing-function: linear; animation-fill-mode: both; animation-duration: 1ms; animation-timeline: scroll(root block); }
-            .bg-family { animation-name: bgFamily; }
-            .bg-map { animation-name: bgMap; }
-            .bg-rings { animation-name: bgRings; }
-            .bg-warm { animation-name: bgWarm; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .bg-layer { animation: none !important; transform: none !important; }
-            .bg-family { opacity: .9; }
-            .bg-map, .bg-rings, .bg-warm { display: none; }
-        }
-
-        /* ---------- Buttons: one size, two styles ---------- */
-        .btn { box-sizing: border-box; min-height: 56px; min-width: 208px; padding: 0 var(--s4); justify-content: center; border: 1.5px solid transparent; border-radius: 14px; font-size: var(--t-body); line-height: 1.1; text-align: left; }
-        .btn-primary { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-        .btn-ghost { background: rgba(255,255,255,.55); border-color: var(--ink); color: var(--ink); text-align: center; }
-        .btn-ghost:hover { background: var(--white); border-color: var(--ink); }
-        .hero-actions .btn { width: 232px; height: 56px; padding: 0 var(--s3); }
-        .nav-cta { min-height: 0; min-width: 0; padding: 10px 18px; border-radius: 12px; border: 0; }
-        @media (max-width: 520px) { .hero-actions { flex-direction: column; align-items: center; } .hero-actions .btn { width: 100%; max-width: 320px; } }
-
-        /* ---------- Header logo ---------- */
-        .brand img { height: 34px; width: auto; display: block; }
-
-        /* ---------- Phones: one component, one shadow ---------- */
-        .phone {
-            position: relative; width: 100%; max-width: 280px; margin: 0 auto;
-            border: 8px solid #10231d; border-radius: 40px; overflow: hidden; background: #10231d;
-            box-shadow: 0 24px 48px -24px rgba(15,61,52,.45), 0 8px 16px -8px rgba(15,61,52,.2);
-            aspect-ratio: 600 / 1304;
-        }
-        .phone.lg { max-width: 300px; }
-        .phone img, .phone video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: var(--paper); }
-        .phone .stack-item { opacity: 0; transition: opacity .8s ease; }
-        .phone .stack-item.on { opacity: 1; }
-        .phone .stack-item:first-child { opacity: 1; }
-        .phone.js .stack-item:first-child:not(.on) { opacity: 0; }
-        h1, h2 { text-wrap: balance; }
-        .phone.top video { object-fit: contain; object-position: top; }
-        .device-col > div { width: 100%; max-width: 300px; }
-        .panel-card { width: 100%; max-width: 380px; margin: 0 auto; border-radius: 28px; overflow: hidden; background: #1f3a30; box-shadow: 0 24px 48px -24px rgba(15,61,52,.45), 0 8px 16px -8px rgba(15,61,52,.2); }
-        .panel-card img { width: 100%; height: auto; display: block; }
-        .hero-inner { padding: 48px 0 64px; }
-        .nav-ask { color: var(--ink) !important; font-weight: 600 !important; display: inline-flex; align-items: center; gap: 6px; }
-        .nav-ask .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--coral); }
-        .typed-ask { margin: 0 0 var(--s3); max-width: 30em; }
-        .typed-label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--sage); margin-bottom: 8px; }
-        .typed-box { display: flex; align-items: center; min-height: 52px; padding: 0 var(--s2); background: var(--white); border: 1.5px solid var(--line); border-radius: 26px; box-shadow: var(--shadow-sm); font-size: var(--t-body); color: var(--ink); transition: opacity .5s ease; }
-        .typed-box.fade { opacity: 0; }
-        .caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 2px; background: var(--green); animation: blink 1s steps(1) infinite; }
-        @keyframes blink { 50% { opacity: 0; } }
-        @media (prefers-reduced-motion: reduce) { .caret { display: none; animation: none; } .typed-box { transition: none; } }
-        @media (max-width: 900px) { .typed-ask { margin-left: auto; margin-right: auto; text-align: left; } }
-        .ask-band { background: linear-gradient(180deg, rgba(255,255,255,.7), rgba(239,243,236,.8)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        /* ---------- Ask band ---------- */
+        .ask-band { background: transparent; }
         .ask-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 72px); align-items: center; }
-        .ask-copy .kicker { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--sage); margin-bottom: 14px; }
-        .ask-copy h2 { font-size: clamp(36px, 5vw, 56px); line-height: 1.05; margin-bottom: 18px; }
-        .ask-copy .d-lede { font-size: var(--t-lede); color: var(--muted); margin-bottom: var(--s4); }
+        .ask-copy h2 { font-size: clamp(38px, 5.2vw, 60px); line-height: 1.02; margin-bottom: 18px; }
+        .ask-copy .d-lede { font-size: var(--t-lede); font-weight: 500; color: var(--ink2); margin-bottom: var(--s4); }
         .ask-list { list-style: none; display: flex; flex-direction: column; gap: var(--s3); }
-        .bubble { display: inline-block; max-width: 100%; background: var(--green); color: #fff; padding: 12px 18px; border-radius: 20px 20px 6px 20px; font-size: var(--t-body); font-weight: 500; }
-        .ask-list p { margin-top: 8px; padding-left: 4px; font-size: var(--t-sm); color: var(--muted); }
+        .bubble { display: inline-block; max-width: 100%; background: var(--btn); color: var(--btnink); padding: 12px 18px; border-radius: 22px 22px 7px 22px; font-size: 16px; font-weight: 700; }
+        .ask-list p { margin-top: 8px; padding-left: 4px; font-size: 14px; font-weight: 500; color: var(--ink2); }
         .ask-phones { display: flex; gap: var(--s3); justify-content: center; align-items: flex-start; }
         .ask-phones figure { flex: 1 1 0; max-width: 240px; margin: 0; }
         .ask-phones figure:last-child { margin-top: var(--s6); }
-        .ask-phones figcaption { text-align: center; font-size: var(--t-sm); font-weight: 600; margin-top: var(--s2); }
+        .ask-phones figcaption { text-align: center; font-size: 14px; font-weight: 700; margin-top: var(--s2); }
         @media (max-width: 900px) { .ask-grid { grid-template-columns: 1fr; } .ask-phones figure:last-child { margin-top: var(--s4); } }
         @media (max-width: 480px) { .ask-phones { gap: var(--s2); } }
+
         .flow-wrap { display: block; }
-        .maybe.tk img.fb { object-fit: contain; object-position: top; background: var(--paper); }
+        /* ---------- Flow rows (you set it / you're told / they see) ---------- */
         .flow-copy { max-width: 40em; margin: 0 auto var(--s5); text-align: center; }
         .flow-copy .checks { display: inline-flex; text-align: left; }
-        .flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: var(--s3); align-items: start; }
-        .flow-step { display: flex; flex-direction: column; align-items: center; gap: var(--s2); }
-        .flow-step > .phone { max-width: 240px; }
-        .step-label { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
-        .step-label i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--paper); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
-        .flow-arrow { align-self: center; color: var(--green); font-size: 28px; margin-top: var(--s7); opacity: .6; }
-        .notif { display: flex; gap: 12px; width: 100%; max-width: 340px; padding: 12px 14px; background: rgba(255,255,255,.86); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow-sm); text-align: left; }
-        .notif + .notif { margin-top: var(--s2); }
-        .n-ico { flex: 0 0 38px; width: 38px; height: 38px; border-radius: 9px; background: var(--cream); display: flex; align-items: center; justify-content: center; }
-        .n-ico img { height: 24px; width: auto; }
-        .n-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
-        .n-txt b { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; margin-top: 2px; }
-        .n-txt p { font-size: 14px; line-height: 1.35; color: #36524a; margin-top: 2px; }
-        .maybe .fb { display: none; }
-        .maybe.nf .pri { display: none; }
-        .maybe.nf .fb { display: block; }
-        .maybe.tk { position: relative; width: 100%; }
-        .maybe.tk img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-        .maybe.la { width: 100%; max-width: 300px; margin-top: var(--s1); }
-        .maybe.la img { width: 100%; height: auto; display: block; border-radius: 20px; box-shadow: var(--shadow-sm); }
-        .maybe.la.nf { display: none; }
-        .flow.armed .reveal, .flow.armed .notif { opacity: 0; transform: translate3d(0, 16px, 0); transition: opacity .6s ease var(--d, 0ms), transform .6s ease var(--d, 0ms); }
-        .flow.armed.in .reveal, .flow.armed.in .notif { opacity: 1; transform: none; }
-        @media (max-width: 880px) { .flow { grid-template-columns: 1fr; gap: var(--s4); } .flow-arrow { margin: 0; transform: rotate(90deg); justify-self: center; } }
-        @media (prefers-reduced-motion: reduce) { .flow.armed .reveal, .flow.armed .notif { opacity: 1; transform: none; transition: none; } }
-        /* ---------- Dark-green hero composition (Quimby hero, variant B) ---------- */
-        .hero { background: radial-gradient(900px 700px at 78% 40%, rgba(60,120,100,.38), rgba(60,120,100,0) 70%), linear-gradient(135deg, #0F3D34 0%, #0C332B 55%, #092823 100%); overflow: hidden; }
-        .hero .eyebrow { color: #A9CFC2; background: rgba(169,207,194,.14); }
-        .hero h1 { color: #F1E6D4; }
-        .hero h1 .em { color: #9CC7B8; }
-        .hero .lede { color: rgba(241,230,212,.88); }
-        .hero .hero-note { color: #A9CFC2; }
-        .hero .hero-note svg { fill: #9CC7B8; }
-        .hero .typed-label { color: #A9CFC2; }
-        .hero .btn-primary { background: #EADBC8; border-color: #EADBC8; color: #0F3D34; }
-        .hero .btn-primary:hover { background: #F6EBDD; }
-        .hero .btn-ghost { background: transparent; border-color: rgba(234,219,200,.7); color: #EADBC8; }
-        .hero .btn-ghost:hover { background: rgba(234,219,200,.12); border-color: #EADBC8; }
-        .hero .hero-dots i { background: #9CC7B8; } .hero .hero-dots i.on { background: #EADBC8; }
-        .hero .phone { border-color: #07140F; }
-        .hero-phones { position: relative; width: 100%; max-width: 300px; margin: 0 auto; }
-        .hero-phones .hero-stack { position: relative; z-index: 3; }
-        .side-phone { position: absolute; width: 240px; aspect-ratio: 1206/2622; border: 8px solid #07140F; border-radius: 38px; overflow: hidden; background: #07140F; box-shadow: 0 40px 80px -20px rgba(0,0,0,.6); z-index: 1; top: 40px; }
-        .side-phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
-        .side-phone.sl { left: -170px; transform: rotate(-9deg); }
-        .side-phone.sr { right: -190px; transform: rotate(9deg); top: 70px; }
-        @media (max-width: 1100px) { .side-phone { display: none; } }
-        .hero-inner { padding-bottom: 96px; }
-        @media (min-width: 1101px) { .hero .lede, .hero .typed-ask { max-width: 500px; } }
-        .lock-line { margin-top: var(--s3); font-size: var(--t-body); color: var(--muted); }
-        .lock-line b { color: var(--ink); font-weight: 600; }
-        .float-wrap { position: relative; max-width: 280px; margin: 0 auto; }
-        .float-card { position: absolute; left: -64px; bottom: 48px; width: 320px; margin: 0; z-index: 4; }
-        .float-card img { width: 100%; height: auto; display: block; border-radius: 22px; box-shadow: 0 24px 48px -16px rgba(15,10,40,.5), 0 8px 16px -8px rgba(15,10,40,.3); }
-        .float-card figcaption { text-align: center; font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 8px; }
-        .float-card.armed { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity .7s ease .2s, transform .7s ease .2s; }
-        .float-card.armed.in { opacity: 1; transform: none; }
-        @media (max-width: 880px) { .float-card { position: relative; left: auto; bottom: auto; margin: var(--s3) auto 0; width: 100%; max-width: 320px; } }
-        @media (prefers-reduced-motion: reduce) { .float-card.armed { opacity: 1; transform: none; transition: none; } }
-        /* Hero A/B: only the active variant's text is shown; the headline and sub-line stay hidden (no layout shift) until it is decided. */
-        html:not(.hero-A) .hv-A, html.hero-A .hv-B { display: none; }
-        html.hero-pending .hero h1, html.hero-pending .hero .lede { visibility: hidden; }
-        .list-card { width: 100%; max-width: 400px; margin: 0 auto; border-radius: 28px; overflow: hidden; border: 1px solid var(--line); background: #fff; box-shadow: 0 24px 48px -24px rgba(15,61,52,.45), 0 8px 16px -8px rgba(15,61,52,.2); }
-        .list-card img { width: 100%; height: auto; display: block; }
-        /* ---------- Flow rows v2: equal columns, centred, never hidden by default ---------- */
         .flow { display: grid; grid-template-columns: minmax(0,1fr) 40px minmax(0,1fr) 40px minmax(0,1fr); gap: var(--s3); align-items: stretch; }
         .flow-step { display: flex; flex-direction: column; align-items: center; align-self: stretch; gap: var(--s2); }
         .flow-step > .step-label + * { margin-top: auto; }
         .flow-step > :last-child { margin-bottom: auto; }
         .flow-step > .phone { width: 100%; max-width: 280px; }
-        .flow-arrow { align-self: center; justify-self: center; margin: 0; font-size: 28px; line-height: 1; }
+        .step-label { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); }
+        .step-label i { font-style: normal; width: 24px; height: 24px; border-radius: 50%; background: var(--btn); color: var(--btnink); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
+        .flow-arrow { align-self: center; justify-self: center; margin: 0; font-size: 28px; line-height: 1; color: var(--ink3); }
+        .notif { display: flex; gap: 12px; width: 100%; max-width: 340px; padding: 12px 14px; background: var(--glass); -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6); box-shadow: var(--raise-sm); border-radius: 22px; text-align: left; }
+        .n-ico { flex: 0 0 38px; width: 38px; height: 38px; border-radius: 12px; background: var(--card); box-shadow: var(--raise-sm); display: flex; align-items: center; justify-content: center; }
+        .n-ico img { height: 24px; width: auto; }
+        .n-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--ink2); text-transform: uppercase; letter-spacing: .03em; }
+        .n-txt b { display: block; font-size: 15px; font-weight: 700; line-height: 1.3; margin-top: 2px; }
+        .n-txt p { font-size: 14px; font-weight: 500; line-height: 1.35; color: var(--ink2); margin-top: 2px; }
         .flow-step .notif { max-width: 340px; }
-        .flow-step .notif + .notif { margin-top: 0; }
-        .maybe.la { width: 100%; max-width: 280px; margin-top: 0; }
-        .maybe.la img { width: 100%; height: auto; display: block; border-radius: 18px; box-shadow: 0 10px 24px -10px rgba(0,0,0,.5); }
-        .maybe.la.optional { margin-top: var(--s1); }
-        .flow-step .notif.overlap { margin-top: -80px; position: relative; z-index: 3; width: 94%; max-width: 262px; }
-        .flow-step .maybe.la.optional { margin-top: -72px; position: relative; z-index: 3; width: 94%; max-width: 262px; }
+        .flow.armed .reveal, .flow.armed .notif { opacity: 0; transform: translate3d(0, 16px, 0); transition: opacity .6s ease var(--d, 0ms), transform .6s ease var(--d, 0ms); }
+        .flow.armed.in .reveal, .flow.armed.in .notif { opacity: 1; transform: none; }
         @media (max-width: 880px) {
             .flow { grid-template-columns: minmax(0,1fr); gap: var(--s3); }
             .flow-arrow { transform: rotate(90deg); height: 28px; }
             .flow-step > .step-label + *, .flow-step > :last-child { margin-top: 0; margin-bottom: 0; }
         }
-        .hero-dots { display: flex; justify-content: center; gap: 8px; margin-top: var(--s2); }
-        .hero-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--sage); opacity: .4; transition: opacity .3s, transform .3s; }
-        .hero-dots i.on { opacity: 1; transform: scale(1.25); background: var(--green); }
-        @media (prefers-reduced-motion: reduce) { .phone .stack-item { transition: none; } .hero-dots { display: none; } .phone .stack-item:not(:first-child) { display: none; } }
+        @media (prefers-reduced-motion: reduce) {
+            .flow.armed .reveal, .flow.armed .notif { opacity: 1; transform: none; transition: none; }
+            .caret { display: none; animation: none; } .typed-box { transition: none; } .phone .stack-item { transition: none; } .hero-dots { display: none; } .phone .stack-item:not(:first-child) { display: none; }
+        }
 
-        .fine { font-size: var(--t-sm); }
-        .final { padding-top: var(--sec); }
-        footer.site { margin-top: 0; background: transparent; }
-        header.site { background: rgba(246,247,242,.86); }
+        /* ---------- Cards ---------- */
+        .panel-card { width: 100%; max-width: 420px; margin: 0 auto; border-radius: 28px; overflow: hidden; background: var(--card); box-shadow: var(--raise); padding: 14px; }
+        .panel-card img { display: block; width: 100%; height: auto; border-radius: 18px; }
 
-        /* ---------- Mobile (375) ---------- */
+        /* ---------- Privacy band ---------- */
+        .band { background: var(--card); box-shadow: var(--raise); border-radius: 36px; padding: 56px; text-align: center; }
+        .band h2 { margin-bottom: 16px; }
+        .band p { font-size: 18px; font-weight: 500; color: var(--ink2); max-width: 640px; margin: 0 auto 28px; }
+        .band .pill-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+        .band .p-pill { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--ink); background: var(--well); box-shadow: var(--inset); padding: 10px 18px; border-radius: 999px; }
+        .band .p-pill svg { width: 16px; height: 16px; stroke: var(--t-green); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+        .band a.plink { color: var(--ink); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--acc); }
+
+        /* ---------- FAQ ---------- */
+        .faq-wrap { max-width: 760px; }
+        .chev { color: var(--ink2); font-size: 24px; font-weight: 600; line-height: 1; transition: transform .15s; }
+        details.faq[open] .chev { transform: rotate(45deg); }
+
+        /* ---------- Final CTA ---------- */
+        .final { text-align: center; }
+        .final p { max-width: 34em; margin: 0 auto 32px; }
+        .final h2 { margin-bottom: 20px; }
+
+        /* ---------- Mobile ---------- */
         @media (max-width: 480px) {
             .wrap { padding: 0 var(--s3); }
-            .hero-inner { padding: var(--s5) 0 var(--s6); gap: var(--s4); }
-            .hero .lede { font-size: var(--t-body); }
-            .hero h1 { font-size: 40px; }
-            .eyebrow { font-size: 12px; padding: 6px 12px; }
-            .band { padding: var(--s4) var(--s3); border-radius: 24px; }
-            .release { padding: var(--s4) var(--s3); }
+            .hero h1 { font-size: 42px; }
+            .eyebrow { font-size: 12px; padding: 7px 12px; }
+            .band { padding: var(--s4) var(--s3); border-radius: 28px; }
             .nav { height: 64px; }
-            .detail { text-align: left; }
+            .hero-actions { flex-direction: column; } .hero-actions .btn { width: 100%; max-width: 320px; }
             .foot { flex-direction: column; }
         }
 
-        /* ---------- Green header + footer (shared) ---------- */
-        header.site { background: rgba(15,61,52,.96); border-bottom: 1px solid rgba(234,219,200,.14); backdrop-filter: saturate(140%) blur(12px); }
-        .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
-        .brand .brand-q { height: 40px; width: auto; display: block; }
-        .brand .brand-word { font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-weight: 500; font-size: 28px; letter-spacing: -0.01em; line-height: 1; color: #EADBC8; }
-        header.site .nav-links a, header.site .nav a.back { color: #CFE3DA; }
-        header.site .nav-links a:hover, header.site .nav a.back:hover { color: #EADBC8; }
-        header.site .nav-links a.nav-ask { color: #EADBC8 !important; }
-        header.site .nav-ask .dot { background: #F28D7D; }
-        header.site .nav-links a.nav-cta { background: #EADBC8; color: #0F3D34 !important; }
-        header.site .nav-links a.nav-cta:hover { background: #F6EBDD; color: #0F3D34 !important; }
-        footer.site { background: #0F3D34; color: #A9CFC2; border: 0; margin: 0; padding: 64px 0 32px; text-align: left; font-size: 14px; width: 100%; }
-        footer.site .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-        footer.site .foot { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; flex-wrap: wrap; }
-        footer.site .foot .tag { max-width: 24em; margin-top: 14px; font-size: 15px; color: #CFE3DA; }
-        footer.site .foot-links { display: flex; gap: 48px; flex-wrap: wrap; }
-        footer.site .foot-col h4 { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #A9CFC2; margin-bottom: 14px; }
-        footer.site .foot-col a { display: block; margin: 0 0 10px; color: #A9CFC2; text-decoration: none; font-size: 15px; font-weight: 400; transition: color .15s; }
-        footer.site .foot-col a:hover, footer.site .foot-bottom a:hover { color: #EADBC8; }
-        footer.site .foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(234,219,200,.18); font-size: 13px; color: #A9CFC2; }
-        footer.site .foot-bottom a { color: #A9CFC2; text-decoration: none; }
-        @media (max-width: 600px) { footer.site .foot { flex-direction: column; } .brand .brand-word { font-size: 24px; } .brand .brand-q { height: 34px; } }
     </style>
     <script type="application/ld+json">
 {
@@ -664,34 +435,9 @@
 }
     </script>
     <script src="assets/analytics.js" defer></script>
-    <script src="assets/clip-touch.js" defer></script>
 </head>
 <body>
 
-    <!-- Parallax stage: fixed, transform + opacity only. Scroll-driven CSS, JS fallback at the bottom. Static under prefers-reduced-motion. -->
-    <div class="bg-stage" aria-hidden="true">
-        <div class="bg-layer bg-family"></div>
-        <div class="bg-layer bg-map"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<rect width="1440" height="900" fill="#EEF2EA"/>
-<path d="M-20 640 C 220 560 380 700 640 610 S 1100 500 1460 560 L1460 640 C1100 590 900 700 640 700 S 220 640 -20 720 Z" fill="#CFE0DF" opacity=".8"/>
-<g fill="#DCE8D6"><ellipse cx="260" cy="200" rx="190" ry="110"/><ellipse cx="1180" cy="760" rx="220" ry="90"/><ellipse cx="1060" cy="170" rx="150" ry="80"/></g>
-<g fill="none" stroke="#FFFFFF" stroke-linecap="round">
-<path d="M-20 300 C 300 260 520 360 820 300 S 1260 220 1460 260" stroke-width="16"/>
-<path d="M120 -20 C 180 220 300 420 260 920" stroke-width="12"/>
-<path d="M700 -20 C 640 220 760 460 700 920" stroke-width="14"/>
-<path d="M1200 -20 C 1260 260 1140 520 1240 920" stroke-width="12"/>
-<path d="M-20 130 L1460 90" stroke-width="8"/><path d="M-20 470 L1460 430" stroke-width="8"/><path d="M-20 820 L1460 780" stroke-width="8"/>
-<path d="M420 -20 L400 920 M960 -20 L1000 920" stroke-width="6"/>
-</g>
-<g fill="none" stroke="#D8E0D4" stroke-width="2"><path d="M-20 200 L1460 170 M-20 380 L1460 350 M-20 560 L1460 520 M-20 700 L1460 670 M300 -20 L320 920 M540 -20 L520 920 M830 -20 L850 920 M1080 -20 L1110 920 M1330 -20 L1350 920"/></g>
-</svg></div>
-        <div class="bg-layer bg-rings"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<g fill="none" stroke="#7BAE9F"><g opacity=".5"><circle cx="1100" cy="300" r="90" stroke-width="2"/><circle cx="1100" cy="300" r="170" stroke-width="2"/><circle cx="1100" cy="300" r="260" stroke-width="2"/><circle cx="1100" cy="300" r="360" stroke-width="2"/></g>
-<g opacity=".4"><circle cx="260" cy="640" r="70" stroke-width="2"/><circle cx="260" cy="640" r="140" stroke-width="2"/><circle cx="260" cy="640" r="220" stroke-width="2"/></g></g>
-<circle cx="1100" cy="300" r="14" fill="#3A6B57" opacity=".55"/><circle cx="260" cy="640" r="12" fill="#3A6B57" opacity=".45"/>
-</svg></div>
-        <div class="bg-layer bg-warm"></div>
-    </div>
     <!-- =================== HEADER =================== -->
     <header class="site">
         <div class="wrap nav">
@@ -715,9 +461,9 @@
                 <span class="eyebrow">Quimby family app &middot; Screen time &amp; location</span>
                 <h1><span class="hv-B">Family rules,<br><span class="em">just ask.</span></span><span class="hv-A">Your family,<br><span class="em">found.</span></span></h1>
                 <p class="lede"><span class="hv-B">Quimby is the free family app where you change screen time and location rules by just asking. Nothing changes until you confirm.</span><span class="hv-A">Location, screen time and peace of mind, in one app you can just ask.</span></p>
-                <div class="typed-ask" aria-label="Example ask: Give Brady 30 more minutes of games">
+                <div class="typed-ask" aria-label="Example ask: Give Leo 30 more minutes of games">
                     <span class="typed-label">Try asking</span>
-                    <span class="typed-box"><span class="typed-text" data-asks='[&quot;Give Brady 30 more minutes of games&quot;, &quot;Where is everyone?&quot;, &quot;No phones at dinner on school nights&quot;, &quot;Turn on bedtime for Sam at 9&quot;]'>Give Brady 30 more minutes of games</span><i class="caret" aria-hidden="true"></i></span>
+                    <span class="typed-box"><span class="typed-text" data-asks='[&quot;Give Leo 30 more minutes of games&quot;, &quot;Where is everyone?&quot;, &quot;No phones at dinner on school nights&quot;, &quot;Turn on bedtime for Ruby at 9&quot;]'>Give Leo 30 more minutes of games</span><i class="caret" aria-hidden="true"></i></span>
                 </div>
                 <div class="hero-actions">
                     <a class="btn btn-primary" data-cta="appstore_hero" href="https://apps.apple.com/app/id6755217813">
@@ -733,12 +479,13 @@
             </div>
             <div class="device-col">
                 <div class="hero-phones">
-                    <div class="side-phone sl" aria-hidden="true"><img src="assets/hero/family-map-dark.jpg" alt="" width="552" height="1200" loading="lazy" decoding="async"></div>
-                    <div class="side-phone sr" aria-hidden="true"><img src="assets/hero/day-dark.jpg" alt="" width="552" height="1200" loading="lazy" decoding="async"></div>
+                    <img class="hero-art" src="assets/soft/family-dark.png" alt="" width="900" height="760" decoding="async">
+                    <div class="side-phone sl" aria-hidden="true"><img src="assets/screenshots/soft/dark/limits.jpg" alt="" width="780" height="1688" loading="lazy" decoding="async"></div>
+                    <div class="side-phone sr" aria-hidden="true"><img src="assets/screenshots/soft/dark/inbox.jpg" alt="" width="780" height="1688" loading="lazy" decoding="async"></div>
                     <div class="phone lg hero-stack">
-                        <video class="clip stack-item" muted playsinline preload="none" poster="assets/screenshots/story/ask.jpg" data-clip="assets/clips/01-ask-plan" aria-label="Quimby proposing a plan card in Ask Quimby"></video>
-                        <video class="clip stack-item" muted playsinline preload="none" poster="assets/screenshots/story/day.jpg" data-clip="assets/clips/02-day" aria-label="Quimby Day view timeline"></video>
-                        <video class="clip stack-item" muted playsinline preload="none" poster="assets/clips/05-family.jpg" data-clip="assets/clips/05-family" aria-label="Quimby family map"></video>
+                        <img class="stack-item" src="assets/screenshots/soft/dark/front.jpg" alt="Quimby: Ask about your family, with a waiting request and the Give time, Set a rule and Find someone buttons" width="780" height="1688" decoding="async">
+                        <img class="stack-item" src="assets/screenshots/soft/dark/day.jpg" alt="Quimby: Maya&rsquo;s day, school, homework time and bedtime on one timeline" width="780" height="1688" loading="lazy" decoding="async">
+                        <img class="stack-item" src="assets/screenshots/soft/dark/person.jpg" alt="Quimby: a child&rsquo;s page with screen time left, free time and a waiting request" width="780" height="1688" loading="lazy" decoding="async">
                     </div>
                     <div class="hero-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
                 </div>
@@ -751,13 +498,13 @@
             <div class="ask-grid">
                 <div class="ask-copy">
                     <div class="kicker">Ask Quimby</div>
-                    <h2>Just ask Quimby.</h2>
+                    <h2 class="tt">Just ask <span>Quimby.</span></h2>
                     <p class="d-lede">Change a rule in plain words, or ask anything about your family. Quimby shows you what it plans to do, and nothing is saved until you confirm.</p>
-                    <ul class="ask-list"><li><div class="bubble">Where is everyone?</div><p>Answers from your family&rsquo;s phones: who&rsquo;s where, right now.</p></li><li><div class="bubble">Give Brady 30 more minutes of games</div><p>Proposes the change, with the time you asked for.</p></li><li><div class="bubble">No phones at dinner on school nights</div><p>Proposes a rule for you to look over and adjust.</p></li><li><div class="bubble">Turn on bedtime for Sam at 9</div><p>Shows the bedtime it would set. Nothing changes until you confirm.</p></li></ul>
+                    <ul class="ask-list"><li><div class="bubble">Where is everyone?</div><p>Answers from your family&rsquo;s phones: who&rsquo;s where, right now.</p></li><li><div class="bubble">Give Leo 30 more minutes of games</div><p>Proposes the change, with the time you asked for.</p></li><li><div class="bubble">No phones at dinner on school nights</div><p>Proposes a rule for you to look over and adjust.</p></li><li><div class="bubble">Turn on bedtime for Ruby at 9</div><p>Shows the bedtime it would set. Nothing changes until you confirm.</p></li></ul>
                 </div>
                 <div class="ask-phones">
-                    <figure><div class="phone"><video class="clip" muted playsinline preload="none" poster="assets/clips/01-ask-plan.jpg" data-clip="assets/clips/01-ask-plan" aria-label="Ask Quimby proposes a plan for two kids with School and Bedtime rules and a Set this up button"></video></div><figcaption>Quimby proposes. You confirm.</figcaption></figure>
-                    <figure><div class="phone"><img src="assets/screenshots/story/requests-still.jpg" alt="Ask Quimby listing two waiting requests with Approve buttons" width="600" height="1304" loading="lazy" decoding="async"></div><figcaption>Your kids&rsquo; requests, in the same chat.</figcaption></figure>
+                    <figure><div class="seq-wrap"><div class="phone seq" data-seq="ask"><div class="seq-stage"><img class="seq-s" src="assets/screenshots/soft/dark/front.jpg" alt="Quimby: the Ask screen, an ask typed into the field, then the plan card it proposes and the child&rsquo;s day it sets up" width="780" height="1688" loading="lazy" decoding="async" data-in="fade" data-dur="6900"><img class="seq-s" src="assets/screenshots/soft/dark/plan.jpg" alt="" width="780" height="1688" loading="lazy" decoding="async" data-in="push" data-dur="3400"><img class="seq-s" src="assets/screenshots/soft/dark/day.jpg" alt="" width="780" height="1688" loading="lazy" decoding="async" data-in="push" data-dur="3000"><div class="seq-type" aria-hidden="true" data-text="Homework 6 to 7:30 on school nights for all three kids, and bedtime at 9."><span class="seq-dim"></span><span class="seq-patch"></span><span class="seq-send"></span><span class="seq-clip"><span class="seq-line"><span class="seq-txt"></span><i class="seq-caret"></i></span></span></div></div></div><div class="seq-loupe" aria-hidden="true"><img src="assets/screenshots/soft/dark/ask-field.jpg" alt="" width="1098" height="200" loading="lazy" decoding="async"><span class="seq-patch"></span><span class="seq-send"></span><span class="seq-clip"><span class="seq-line"><span class="seq-txt"></span><i class="seq-caret"></i></span></span></div></div><figcaption>Quimby proposes. You confirm.</figcaption></figure>
+                    <figure><div class="phone"><img src="assets/screenshots/soft/dark/talk.jpg" alt="Ask Quimby answering a waiting request, with Not now and Give 15 minutes buttons" width="780" height="1688" loading="lazy" decoding="async"></div><figcaption>Your kids&rsquo; requests, in the same chat.</figcaption></figure>
                 </div>
             </div>
         </div>
@@ -767,12 +514,12 @@
         <div class="wrap detail flow-wrap">
             <div class="detail-copy flow-copy">
                 <div class="kicker">Mornings</div>
-                <h2>Bedtime that ends gently</h2>
+                <h2 class="tt">Bedtime <span>that ends gently</span></h2>
                 <p class="d-lede">Apps lock overnight. At wake time they don&rsquo;t unlock the second your kid wakes up: they unlock after a short warm-up in Quimby, 15 minutes by default.</p>
                 <ul class="checks"><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Locked overnight</b> <span class="sub">&mdash; the bedtime rule holds while everyone sleeps.</span></span></li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>A short warm-up first</b> <span class="sub">&mdash; 15 minutes by default, so mornings start in Quimby, not in a feed.</span></span></li></ul>
                 
             </div>
-            <div class="flow"><div class="flow-step reveal" style="--d:0ms"><div class="step-label"><i>1</i>You set it</div><div class="phone top"><video class="clip" muted playsinline preload="none" poster="assets/screenshots/story/bedtime.jpg" data-clip="assets/clips/04-bedtime" aria-label="Quimby Edit Sleep screen with the 15 minute morning warm-up selected"></video></div></div><div class="flow-arrow" aria-hidden="true">&rarr;</div><div class="flow-step reveal" style="--d:140ms"><div class="step-label"><i>2</i>You're told</div><div class="notif reveal"><div class="n-ico"><img src="assets/logo-q-2x.png" width="28" height="34" alt=""></div><div class="n-txt"><div class="n-head"><span>Quimby</span><span>now</span></div><b>Brady started morning warm-up</b><p>Brady is in Quimby completing a 15-minute warm-up before apps unlock.</p></div></div><div class="notif reveal"><div class="n-ico"><img src="assets/logo-q-2x.png" width="28" height="34" alt=""></div><div class="n-txt"><div class="n-head"><span>Quimby</span><span>now</span></div><b>Brady finished morning warm-up</b><p>Brady finished the morning warm-up; screen time limits should be back to normal.</p></div></div></div><div class="flow-arrow" aria-hidden="true">&rarr;</div><div class="flow-step reveal" style="--d:280ms"><div class="step-label"><i>3</i>They see</div><div class="phone"><div class="maybe tk" style="aspect-ratio:600 / 1304"><img class="pri" src="assets/screenshots/story/takeover-warmup.png" alt="Brady&rsquo;s phone after bedtime, showing the morning warm-up in Quimby" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('nf')"><img class="fb" src="assets/screenshots/story/bedtime.jpg" alt="Brady&rsquo;s phone after bedtime, showing the morning warm-up in Quimby" width="600" height="1304" loading="lazy" decoding="async"></div></div><div class="notif reveal overlap"><div class="n-ico"><img src="assets/logo-q-2x.png" width="28" height="34" alt=""></div><div class="n-txt"><div class="n-head"><span>Quimby</span><span>now</span></div><b>Good morning — warm-up time</b><p>Bedtime is over. Open Quimby to start your 15-minute warm-up and unlock your apps.</p></div></div><div class="maybe la optional"><img class="pri" src="assets/screenshots/story/la-warmup.png" alt="Lock-screen warm-up countdown on Brady&rsquo;s phone" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('nf')"></div></div></div>
+            <div class="flow"><div class="flow-step reveal" style="--d:0ms"><div class="step-label"><i>1</i>You set it</div><div class="phone"><img src="assets/screenshots/soft/dark/day.jpg" alt="Quimby: Maya&rsquo;s day timeline with Bedtime from 9:00 until 7:00 AM" width="780" height="1688" loading="lazy" decoding="async"></div></div><div class="flow-arrow" aria-hidden="true">&rarr;</div><div class="flow-step reveal" style="--d:140ms"><div class="step-label"><i>2</i>You're told</div><div class="notif reveal"><div class="n-ico"><img src="assets/logo-q-2x.png" width="28" height="34" alt=""></div><div class="n-txt"><div class="n-head"><span>Quimby</span><span>now</span></div><b>Maya started morning warm-up</b><p>Maya is in Quimby completing a 15-minute warm-up before apps unlock.</p></div></div><div class="notif reveal"><div class="n-ico"><img src="assets/logo-q-2x.png" width="28" height="34" alt=""></div><div class="n-txt"><div class="n-head"><span>Quimby</span><span>now</span></div><b>Maya finished morning warm-up</b><p>Maya finished the morning warm-up; screen time limits should be back to normal.</p></div></div></div><div class="flow-arrow" aria-hidden="true">&rarr;</div><div class="flow-step reveal" style="--d:280ms"><div class="step-label"><i>3</i>They see</div><div class="phone"><img src="assets/screenshots/soft/dark/kidovWarmup.jpg" alt="A child&rsquo;s phone after bedtime: a 9:00 warm-up countdown, &ldquo;Take your time&rdquo;" width="780" height="1688" loading="lazy" decoding="async"></div><div class="notif reveal"><div class="n-ico"><img src="assets/logo-q-2x.png" width="28" height="34" alt=""></div><div class="n-txt"><div class="n-head"><span>Quimby</span><span>now</span></div><b>Good morning — warm-up time</b><p>Bedtime is over. Open Quimby to start your 15-minute warm-up and unlock your apps.</p></div></div></div></div>
         </div>
     </section>
 
@@ -780,12 +527,12 @@
         <div class="wrap detail flow-wrap">
             <div class="detail-copy flow-copy">
                 <div class="kicker">Driving Safety</div>
-                <h2>Phones lock when they drive</h2>
+                <h2 class="tt">Phones lock <span>when they drive</span></h2>
                 <p class="d-lede">Driving Safety is for teens 13 and up. When a teen is driving, their phone locks. Driving takes priority over every rule and every bonus.</p>
                 <ul class="checks"><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>For teens 13+</b> <span class="sub">&mdash; made for new drivers.</span></span></li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Driving comes first</b> <span class="sub">&mdash; over every rule and every bonus time you&rsquo;ve granted.</span></span></li></ul>
                 
             </div>
-            <div class="flow"><div class="flow-step reveal" style="--d:0ms"><div class="step-label"><i>1</i>You set it</div><div class="phone"><img src="assets/screenshots/story/driving.jpg" alt="Quimby Driving Safety settings, with the Stepped option selected" width="600" height="1304" loading="lazy" decoding="async"></div></div><div class="flow-arrow" aria-hidden="true">&rarr;</div><div class="flow-step reveal" style="--d:140ms"><div class="step-label"><i>2</i>You're told</div><div class="notif reveal"><div class="n-ico"><img src="assets/logo-q-2x.png" width="28" height="34" alt=""></div><div class="n-txt"><div class="n-head"><span>Quimby</span><span>now</span></div><b>Driving detected</b><p>Brady started driving. Quimby is pausing distracting apps for the trip.</p></div></div><div class="notif reveal"><div class="n-ico"><img src="assets/logo-q-2x.png" width="28" height="34" alt=""></div><div class="n-txt"><div class="n-head"><span>Quimby</span><span>now</span></div><b>Driving speed alert</b><p>Brady hit 78 mph while driving.</p></div></div></div><div class="flow-arrow" aria-hidden="true">&rarr;</div><div class="flow-step reveal" style="--d:280ms"><div class="step-label"><i>3</i>They see</div><div class="phone"><div class="maybe tk" style="aspect-ratio:600 / 1304"><img class="pri" src="assets/screenshots/story/takeover-driving.png" alt="Brady&rsquo;s phone while driving, with distracting apps paused" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('nf')"><img class="fb" src="assets/screenshots/story/driving.jpg" alt="Brady&rsquo;s phone while driving, with distracting apps paused" width="600" height="1304" loading="lazy" decoding="async"></div></div><div class="maybe la optional"><img class="pri" src="assets/screenshots/story/la-driving-card.png" alt="Lock-screen driving Live Activity on Brady&rsquo;s phone" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('nf')"></div></div></div>
+            <div class="flow"><div class="flow-step reveal" style="--d:0ms"><div class="step-label"><i>1</i>You set it</div><div class="phone"><img src="assets/screenshots/soft/dark/driving.jpg" alt="Quimby Driving safety: pause distractions while driving, tell me when a drive starts, live trip tile" width="780" height="1688" loading="lazy" decoding="async"></div></div><div class="flow-arrow" aria-hidden="true">&rarr;</div><div class="flow-step reveal" style="--d:140ms"><div class="step-label"><i>2</i>You're told</div><div class="notif reveal"><div class="n-ico"><img src="assets/logo-q-2x.png" width="28" height="34" alt=""></div><div class="n-txt"><div class="n-head"><span>Quimby</span><span>now</span></div><b>Driving detected</b><p>Maya started driving. Quimby is pausing distracting apps for the trip.</p></div></div><div class="notif reveal"><div class="n-ico"><img src="assets/logo-q-2x.png" width="28" height="34" alt=""></div><div class="n-txt"><div class="n-head"><span>Quimby</span><span>now</span></div><b>Driving speed alert</b><p>Maya hit 78 mph while driving.</p></div></div></div><div class="flow-arrow" aria-hidden="true">&rarr;</div><div class="flow-step reveal" style="--d:280ms"><div class="step-label"><i>3</i>They see</div><div class="phone"><img src="assets/screenshots/soft/dark/shDrive.jpg" alt="A child&rsquo;s phone while driving: &ldquo;Distractions paused while driving&rdquo;" width="780" height="1688" loading="lazy" decoding="async"></div></div></div>
         </div>
     </section>
 
@@ -793,14 +540,14 @@
         <div class="wrap detail rev">
             <div class="detail-copy">
                 <div class="kicker">Find each other</div>
-                <h2>On the way. Then right to them</h2>
+                <h2 class="tt">On the way. <span>Then right to them</span></h2>
                 <p class="d-lede">Drive To hands directions to Apple Maps or Google Maps, and your kid sees a live &ldquo;on my way&rdquo; card with your arrival time. When you&rsquo;re close, Precision Find walks you the last few feet.</p>
                 <ul class="checks"><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Drive To</b> <span class="sub">&mdash; directions open in Apple or Google Maps; your kid sees you coming, with your arrival time.</span></span></li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Precision Find</b> <span class="sub">&mdash; the last few feet, on screen.</span></span></li></ul>
                 <p class="fine">The exact-distance arrow in Precision Find needs newer iPhones on both ends.</p>
             </div>
             <div class="detail-media">
-                <div class="panel-card"><img src="assets/screenshots/story/driveto.jpg" alt="Quimby live on-my-way card with arrival time, and Precision Find showing 20 feet, getting warmer" width="700" height="802" loading="lazy" decoding="async"></div>
-                <div class="maybe la optional"><img class="pri" src="assets/screenshots/story/la-drive-to-you-card.png" alt="Lock-screen &ldquo;on the way&rdquo; card on your kid&rsquo;s phone" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('nf')"> </div>
+                <div class="phone seq" data-seq="driveto"><div class="seq-stage" data-base="assets/screenshots/soft/dark/" data-more="find-1 find-2 find-3" data-more-in="fade" data-more-dur="1400 1400 2200" data-more-label="Your phone"><img class="seq-s" src="assets/screenshots/soft/dark/driveto-1.jpg" alt="Quimby Drive To: the route to Leo on the map with the pin moving closer and the minutes dropping, then what Leo sees on his phone while you drive to him, then Precision Find leading you the last few feet" width="780" height="1688" loading="lazy" decoding="async" data-in="slide" data-dur="1200" data-label="Your phone"><img class="seq-s" src="assets/screenshots/soft/dark/driveto-2.jpg" alt="" width="780" height="1688" loading="lazy" decoding="async" data-in="fade" data-dur="1200" style="transition-duration:.5s"><img class="seq-s" src="assets/screenshots/soft/dark/driveto-3.jpg" alt="" width="780" height="1688" loading="lazy" decoding="async" data-in="fade" data-dur="1800" style="transition-duration:.5s"><img class="seq-s" src="assets/screenshots/soft/dark/kiddrive-1.jpg" alt="" width="780" height="1688" loading="lazy" decoding="async" data-in="slide" data-dur="2600" data-label="Leo&rsquo;s phone"><img class="seq-s" src="assets/screenshots/soft/dark/kiddrive-2.jpg" alt="" width="780" height="1688" loading="lazy" decoding="async" data-in="fade" data-dur="2600"></div></div>
+                <p class="kicker seq-label">Your phone</p>
             </div>
         </div>
     </section>
@@ -809,13 +556,13 @@
         <div class="wrap detail">
             <div class="detail-copy">
                 <div class="kicker">Places</div>
-                <h2>Rules that know where they are</h2>
+                <h2 class="tt">Rules that know <span>where they are</span></h2>
                 <p class="d-lede">School mode starts at school. Rules follow the place your kid is actually in, so they apply when they should and step aside when they shouldn&rsquo;t.</p>
                 <ul class="checks"><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>School mode at school</b> <span class="sub">&mdash; it starts when your child is at school.</span></span></li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Saved places</b> <span class="sub">&mdash; home, school and the places that matter to your family.</span></span></li></ul>
                 
             </div>
             <div class="detail-media">
-                <div class="phone"><img src="assets/screenshots/story/places.jpg" alt="Quimby family map with a child&rsquo;s card showing where they are" width="600" height="1304" loading="lazy" decoding="async"></div>
+                <div class="phone"><img src="assets/screenshots/soft/dark/places.jpg" alt="Quimby Places: four saved places with arrival and departure alerts" width="780" height="1688" loading="lazy" decoding="async"></div>
             </div>
         </div>
     </section>
@@ -824,14 +571,14 @@
         <div class="wrap detail rev">
             <div class="detail-copy">
                 <div class="kicker">The Day view</div>
-                <h2>Every kid&rsquo;s day, one plan</h2>
+                <h2 class="tt">Every kid&rsquo;s day, <span>one plan</span></h2>
                 <p class="d-lede">Modes and the Day view put school, sleep and free time on one timeline for each child, instead of a list of separate rules.</p>
                 <ul class="checks"><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>One timeline per kid</b> <span class="sub">&mdash; see the whole day in one place.</span></span></li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Modes that fit the day</b> <span class="sub">&mdash; switch what applies, then get back to your day.</span></span></li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>A lunch break at school</b> <span class="sub">&mdash; pick which apps open at lunch, and they lock again when it ends.</span></span></li></ul>
                 
             </div>
             <div class="detail-media">
-                <div class="phone"><video class="clip" muted playsinline preload="none" poster="assets/screenshots/story/day.jpg" data-clip="assets/clips/02-day" aria-label="Quimby Day view: school, sleep and free time on one timeline"></video></div>
-                <div class="phone" style="margin-top:var(--s3)"><img src="assets/screenshots/story/school-break.jpg" alt="Quimby School settings: a Lunch break from 12:00 to 12:30 that opens Games" width="600" height="1304" loading="lazy" decoding="async"></div>
+                <div class="phone"><img src="assets/screenshots/soft/dark/day.jpg" alt="Quimby Day view: school, homework time and bedtime on one timeline" width="780" height="1688" loading="lazy" decoding="async"></div>
+                <div class="phone"><img src="assets/screenshots/soft/dark/mode.jpg" alt="Quimby: editing a mode, with when it starts and ends, what is blocked and what stays open" width="780" height="1688" loading="lazy" decoding="async"></div>
             </div>
         </div>
     </section>
@@ -840,13 +587,13 @@
         <div class="wrap detail">
             <div class="detail-copy">
                 <div class="kicker">Requests</div>
-                <h2>They ask. You decide</h2>
+                <h2 class="tt">They ask. <span>You decide</span></h2>
                 <p class="d-lede">Kids can request more time from the block screen. You get a notification and can approve it right from there.</p>
                 <ul class="checks"><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Kids ask in the app</b> <span class="sub">&mdash; no arguing at the door.</span></span></li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Approve from the notification</b> <span class="sub">&mdash; you stay in charge.</span></span></li></ul>
                 
             </div>
             <div class="detail-media">
-                <div class="phone"><img src="assets/screenshots/story/requests-still.jpg" alt="Ask Quimby listing two waiting requests with Approve buttons" width="600" height="1304" loading="lazy" decoding="async"></div>
+                <div class="phone"><img src="assets/screenshots/soft/dark/requests.jpg" alt="Quimby Requests: one request waiting, with Not now, Change and Give 15 buttons" width="780" height="1688" loading="lazy" decoding="async"></div>
             </div>
         </div>
     </section>
@@ -855,12 +602,12 @@
         <div class="wrap detail rev">
             <div class="detail-copy">
                 <div class="kicker">Lock all</div>
-                <h2>Dinner time? Lock every phone in one tap.</h2>
+                <h2 class="tt">Dinner time? <span>Lock every phone in one tap.</span></h2>
                 <p class="d-lede">One tap locks every kid&rsquo;s phone. One tap unlocks them.</p>
                 <ul class="checks"><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Lock all</b> <span class="sub">&mdash; on the family list, for every child at once.</span></span></li></ul>
             </div>
             <div class="detail-media">
-                <div class="list-card"><img src="assets/screenshots/story/lock-all.jpg" alt="Quimby family list with the Lock all button at the top" width="767" height="661" loading="lazy" decoding="async"></div>
+                <div class="phone"><img src="assets/screenshots/soft/dark/sheet-lockall.jpg" alt="Quimby family screen with the Lock all button at the top right" width="780" height="1688" loading="lazy" decoding="async"></div>
             </div>
         </div>
     </section>
@@ -869,13 +616,13 @@
         <div class="wrap detail rev">
             <div class="detail-copy">
                 <div class="kicker">AI Controls</div>
-                <h2>Some apps stay off. Even AI</h2>
+                <h2 class="tt">Some apps stay off. <span>Even AI</span></h2>
                 <p class="d-lede">Keep a list of apps that are always blocked. AI Controls switches off AI chatbots on your kid&rsquo;s phone.</p>
                 <ul class="checks"><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Always-blocked list</b> <span class="sub">&mdash; apps that stay off, whatever the schedule says.</span></span></li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>AI Controls</b> <span class="sub">&mdash; turn off AI chatbots for your kids.</span></span></li></ul>
                 
             </div>
             <div class="detail-media">
-                <div class="phone"><img src="assets/screenshots/story/ai-controls.jpg" alt="Quimby AI Tool Enforcement screen with Block AI apps and sites switched on" width="600" height="1304" loading="lazy" decoding="async"></div>
+                <div class="phone"><img src="assets/screenshots/soft/dark/ai.jpg" alt="Quimby AI tools: decide which AI chat apps and sites are blocked on your kids&rsquo; phones" width="780" height="1688" loading="lazy" decoding="async"></div>
             </div>
         </div>
     </section>
@@ -884,10 +631,10 @@
         <div class="wrap detail flow-wrap">
             <div class="detail-copy flow-copy">
                 <div class="kicker">Heads-up</div>
-                <h2>You&rsquo;ll know if they try to get around it.</h2>
+                <h2 class="tt">You&rsquo;ll know <span>if they try to get around it.</span></h2>
                 <p class="d-lede">Quimby tells you when something on their phone changes the rules, so nothing quietly stops working.</p>
             </div>
-            <div class="flow tamper-flow" style="display:flex;flex-direction:column;align-items:center;gap:var(--s2)"><div class="notif reveal"><div class="n-ico"><img src="assets/logo-q-2x.png" width="28" height="34" alt=""></div><div class="n-txt"><div class="n-head"><span>Quimby</span><span>now</span></div><b>A VPN is active on Carson&rsquo;s phone</b><p>Carson&rsquo;s phone is sending its internet through a VPN or tunnel right now. Quimby&rsquo;s app limits and web rules still apply on the phone itself.</p></div></div><div class="notif reveal"><div class="n-ico"><img src="assets/logo-q-2x.png" width="28" height="34" alt=""></div><div class="n-txt"><div class="n-head"><span>Quimby</span><span>now</span></div><b>Screen Time turned off</b><p>Carson disabled Quimby&rsquo;s Screen Time access. Modes, Bedtime, and locks won&rsquo;t work until it&rsquo;s re-enabled.</p></div></div></div>
+            <div class="flow tamper-flow" style="display:flex;flex-direction:column;align-items:center;gap:var(--s2)"><div class="notif reveal"><div class="n-ico"><img src="assets/logo-q-2x.png" width="28" height="34" alt=""></div><div class="n-txt"><div class="n-head"><span>Quimby</span><span>now</span></div><b>A VPN is active on Leo&rsquo;s phone</b><p>Leo&rsquo;s phone is sending its internet through a VPN or tunnel right now. Quimby&rsquo;s app limits and web rules still apply on the phone itself.</p></div></div><div class="notif reveal"><div class="n-ico"><img src="assets/logo-q-2x.png" width="28" height="34" alt=""></div><div class="n-txt"><div class="n-head"><span>Quimby</span><span>now</span></div><b>Screen Time turned off</b><p>Leo disabled Quimby&rsquo;s Screen Time access. Modes, Bedtime, and locks won&rsquo;t work until it&rsquo;s re-enabled.</p></div></div></div>
         </div>
     </section>
 
@@ -895,22 +642,20 @@
         <div class="wrap detail">
             <div class="detail-copy">
                 <div class="kicker">Everyone</div>
-                <h2>Your whole family, at a glance. Both parents. Free.</h2>
+                <h2 class="tt">Your whole family, at a glance. <span>Both parents. Free.</span></h2>
                 <p class="d-lede">See your family on a live map. Both parents can manage the same rules, and Quimby is free: there is no subscription.</p>
                 <ul class="checks"><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Live family map</b> <span class="sub">&mdash; where everyone is, in real time.</span></span></li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Both parents</b> <span class="sub">&mdash; shared control for the grown-ups.</span></span></li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Free</b> <span class="sub">&mdash; no subscription.</span></span></li></ul>
                 <p class="lock-line"><b>Follow a trip from your lock screen:</b> speed, distance and when they&rsquo;ll be there.</p>
             </div>
             <div class="detail-media">
-                <div class="float-wrap"><div class="phone"><img src="assets/screenshots/story/family-map.jpg" alt="Quimby family map showing everyone on one live map" width="600" height="1304" loading="lazy" decoding="async"></div>
-                <figure class="float-card"><img src="assets/screenshots/story/la-trip.png" alt="Lock-screen trip card: Carson on the way, 27 mph, 37 mph max, 2.9 miles and about 5 minutes from you" width="1085" height="440" loading="lazy" decoding="async"><figcaption>On your lock screen</figcaption></figure>
-            </div>
+                <div class="phone seq" data-seq="family"><div class="seq-stage"><img class="seq-s" src="assets/screenshots/soft/dark/people.jpg" alt="Quimby: the family list, the live family map with everyone on it, then a person&rsquo;s pin opening in a sheet" width="780" height="1688" loading="lazy" decoding="async" data-in="fade" data-dur="3000"><img class="seq-s" src="assets/screenshots/soft/dark/fmap.jpg" alt="" width="780" height="1688" loading="lazy" decoding="async" data-in="push" data-dur="3000"><img class="seq-s" src="assets/screenshots/soft/dark/sheet-pin.jpg" alt="" width="780" height="1688" loading="lazy" decoding="async" data-in="sheet" data-dur="3400"></div></div>
             </div>
         </div>
     </section>
     <section id="privacy">
         <div class="wrap">
             <div class="band">
-                <h2>Private by design, always</h2>
+                <h2 class="tt">Private by design, <span>always</span></h2>
                 <p>Quimby exists to bring your family closer — not to sell what it learns. Your family's data is used only to run Quimby for your family. No advertising, no data brokers, no cross-app tracking — and we never sell your data. Screen-time detail comes from Apple's Family Controls and stays on your family's devices.</p>
                 <div class="pill-row">
                     <span class="p-pill"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9.4-8 11-4.5-1.6-8-6-8-11V5l8-3z"/></svg>Encrypted in transit</span>
@@ -928,7 +673,7 @@
         <div class="wrap faq-wrap">
             <div class="sec-head">
                 <div class="kicker">Questions</div>
-                <h2>Questions about the Quimby family app</h2>
+                <h2 class="tt">Questions about <span>the Quimby family app</span></h2>
             </div>
             <details class="faq"><summary>Is Quimby free?<span class="chev" aria-hidden="true">+</span></summary><div class="ans">Yes. Quimby is free to download and use, and there is no subscription. Both parents can use it at no cost.</div></details>
             <details class="faq"><summary>Can I change rules by talking to it?<span class="chev" aria-hidden="true">+</span></summary><div class="ans">Yes. In Ask Quimby you describe the rule you want in plain words, for example a screen time or location rule. Quimby shows you the change it plans to make, and nothing is saved until you confirm. You can also ask questions, such as who is where, who is over their limit and what changed today.</div></details>
@@ -945,7 +690,8 @@
     <!-- =================== FINAL CTA =================== -->
     <section class="final">
         <div class="wrap">
-            <h2>Bring your family a little closer.</h2>
+            <img class="stage-art" src="assets/soft/family-dark.png" alt="" width="900" height="760" loading="lazy" decoding="async">
+            <h2 class="tt">Bring your family <span>a little closer.</span></h2>
             <p>Set it up in minutes. Feel the difference the first time someone gets home safe and you already knew.</p>
             <a class="btn btn-primary" data-cta="appstore_final" href="https://apps.apple.com/app/id6755217813">
                 <svg class="apple" viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
@@ -991,37 +737,7 @@
     (function () {
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        /* ---- 1. Background parallax fallback (browsers without scroll-driven animations).
-                Same keyframes as the CSS: [progress, opacity, translateY vh, scale]. Transform + opacity only. ---- */
-        if (!reduce && !(window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()'))) {
-            var layers = [
-                [document.querySelector('.bg-family'), [[0,1,0,1],[.09,0,-4,1.05],[1,0,-4,1.05]]],
-                [document.querySelector('.bg-map'),    [[0,0,6,1.06],[.05,0,6,1.06],[.10,.7,4,1.05],[.42,.7,-5,1],[.52,0,-7,1],[1,0,-7,1]]],
-                [document.querySelector('.bg-rings'),  [[0,0,5,.96],[.42,0,5,.96],[.52,.85,3,.98],[.72,.85,-4,1.03],[.80,0,-5,1.04],[1,0,-5,1.04]]],
-                [document.querySelector('.bg-warm'),   [[0,0,4,1],[.72,0,4,1],[.84,1,-2,1],[1,1,-2,1]]]
-            ];
-            var ticking = false;
-            var lerp = function (a, b, t) { return a + (b - a) * t; };
-            var paint = function () {
-                ticking = false;
-                var max = document.documentElement.scrollHeight - window.innerHeight;
-                var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-                var vh = window.innerHeight / 100;
-                layers.forEach(function (l) {
-                    var k = l[1], i = 0;
-                    while (i < k.length - 2 && p > k[i + 1][0]) i++;
-                    var a = k[i], b = k[i + 1], t = b[0] === a[0] ? 1 : Math.min(1, Math.max(0, (p - a[0]) / (b[0] - a[0])));
-                    l[0].style.opacity = lerp(a[1], b[1], t).toFixed(3);
-                    l[0].style.transform = 'translate3d(0,' + (lerp(a[2], b[2], t) * vh).toFixed(1) + 'px,0) scale(' + lerp(a[3], b[3], t).toFixed(3) + ')';
-                });
-            };
-            var req = function () { if (!ticking) { ticking = true; requestAnimationFrame(paint); } };
-            window.addEventListener('scroll', req, { passive: true });
-            window.addEventListener('resize', req);
-            paint();
-        }
-
-        /* ---- 2. Clips: play only while in view; WebM then MP4 sources are added on first view. ---- */
+        /* ---- Clips: play only while in view; WebM then MP4 sources are added on first view. ---- */
 
         /* ---- Flow rows: reveal step by step on scroll (skipped entirely under reduced motion) ---- */
         if (!reduce && 'IntersectionObserver' in window) {
@@ -1105,6 +821,108 @@
                 }, { threshold: 0.2 }).observe(stack);
             } else { play(); }
         }
+    })();
+    </script>
+    <script>
+    /* Screen sequences (.seq): plays the screens of a phone frame in turn while it is on screen. See the CSS comment for the markup.
+       Debug: ?seqstep=N pins every sequence to screen N (no autoplay); add &seqt=MS to pin the typed-ask timeline of that screen at MS. */
+    (function () {
+        var seqs = [].slice.call(document.querySelectorAll('.seq'));
+        if (!seqs.length) return;
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var qs = new URLSearchParams(location.search), pin = qs.get('seqstep'), pinT = qs.get('seqt');
+        if (reduce && pin === null) return;
+        var ASK_TEXT_MS = 52;
+        var setup = function (seq) {
+            var stage = seq.querySelector('.seq-stage'), shots = [].slice.call(seq.querySelectorAll('.seq-s'));
+            var label = seq.parentNode.querySelector('.seq-label');
+            var typer = seq.querySelector('.seq-type'), line = typer && typer.querySelector('.seq-line'), txt = typer && typer.querySelector('.seq-txt');
+            var clip = typer && typer.querySelector('.seq-clip');
+            var text = typer ? typer.getAttribute('data-text') : '';
+            var wrap = seq.closest('.seq-wrap'), lp = wrap && wrap.querySelector('.seq-loupe'), lptxt = lp && lp.querySelector('.seq-txt');
+            var cur = 0, elapsed = 0, z = 2, timer = null, running = false, last = 0;
+            seq.classList.add('js'); if (wrap) wrap.classList.add('js');
+            var dur = function (i) { return +shots[i].getAttribute('data-dur') || 3000; };
+            /* the typed-ask timeline for screen 0: the field lifts out as a loupe, the ask is typed, a 200 ms press of send, the loupe settles back */
+            var T_TYPE = 1900, T_LIFT = T_TYPE - 450, T_PRESS = T_TYPE + text.length * ASK_TEXT_MS + 250, T_LOW = T_PRESS + 220;
+            var clamp = function () {                                                /* keep the lifted loupe inside the window (a phone near the edge) */
+                if (!lp) return; lp.style.setProperty('--dx', '0px');
+                var r = lp.getBoundingClientRect(), w = lp.offsetWidth, cx = wrap.getBoundingClientRect().left + wrap.offsetWidth / 2, vw = document.documentElement.clientWidth, dx = 0;
+                if (cx - w / 2 < 12) dx = 12 - (cx - w / 2); else if (cx + w / 2 > vw - 12) dx = (vw - 12) - (cx + w / 2);
+                lp.style.setProperty('--dx', dx + 'px');
+            };
+            var script = function (t) {
+                if (!typer) return;
+                var n = t < T_TYPE ? 0 : Math.max(0, Math.min(text.length, Math.floor((t - T_TYPE) / ASK_TEXT_MS)));
+                var lift = t >= T_LIFT && t < T_LOW;
+                if (lift && !wrap.classList.contains('lift')) clamp();
+                wrap.classList.toggle('lift', lift);
+                wrap.classList.toggle('typing', t >= T_TYPE - 150 && t < T_LOW);
+                wrap.classList.toggle('press', t >= T_PRESS && t < T_LOW);
+                typer.classList.toggle('on', t >= T_TYPE - 150 && t < dur(0) + 1);
+                if (txt.getAttribute('data-n') !== String(n)) {
+                    /* like the app's field: once the line is full it shows the latest words, dropping whole words from the left (no clipped letters) */
+                    txt.setAttribute('data-n', n); var shown = text.slice(0, n);
+                    txt.textContent = shown;
+                    while (line.offsetWidth > clip.offsetWidth && shown.indexOf(' ') > -1) { shown = shown.slice(shown.indexOf(' ') + 1); txt.textContent = shown; }
+                    if (lptxt) lptxt.textContent = shown;
+                }
+            };
+            var resetScript = function () { if (typer) { wrap.classList.remove('lift', 'press', 'typing'); if (lptxt) lptxt.textContent = ''; stage.classList.add('snap'); typer.classList.remove('on', 'press'); txt.setAttribute('data-n', '-1'); txt.textContent = ''; line.style.transform = ''; void stage.offsetWidth; stage.classList.remove('snap'); } };
+            var show = function (i, instant) {
+                var prev = shots[cur], kind = shots[i].getAttribute('data-in'), lb = null;
+                for (var k = i; k >= 0 && !lb; k--) lb = shots[k].getAttribute('data-label');   /* the part's label: the nearest one at or before this screen */
+                if (lb && label && label.textContent !== lb) { if (instant) label.textContent = lb; else { label.classList.add('swap'); setTimeout(function () { label.textContent = lb; label.classList.remove('swap'); }, 260); } }
+                if (instant) shots.forEach(function (s) { s.classList.add('snap'); s.classList.remove('on', 'under', 'out'); });
+                else if (i !== cur) { prev.classList.remove('under', 'out'); if (kind === 'push') prev.classList.add('under'); if (kind === 'slide') prev.classList.add('out'); }
+                z += 2; shots[i].style.zIndex = z; if (i === 0 && typer) typer.style.zIndex = z + 1;   /* the typed ask sits above screen 0 and below any later screen */
+                shots[i].classList.add('on');
+                if (!instant && i !== cur) setTimeout(function () {                     /* the new screen now covers the old: retire it without a visible change */
+                    shots.forEach(function (s, n) { if (n !== i && s.classList.contains('on')) { s.classList.add('snap'); s.classList.remove('on', 'under', 'out'); requestAnimationFrame(function () { requestAnimationFrame(function () { s.classList.remove('snap'); }); }); } });
+                }, kind === 'slide' ? 1100 : kind === 'sheet' ? 850 : 750);
+                if (instant) requestAnimationFrame(function () { requestAnimationFrame(function () { shots.forEach(function (s) { s.classList.remove('snap'); }); }); });
+                cur = i; elapsed = 0;
+                if (i === 0) resetScript();
+            };
+            var tick = function () {
+                var now = performance.now(), dt = Math.min(200, now - last); last = now; elapsed += dt;
+                if (cur === 0) script(elapsed);
+                if (elapsed >= dur(cur)) show((cur + 1) % shots.length);
+            };
+            var start = function () { if (running) return; running = true; last = performance.now(); timer = setInterval(tick, 40); };
+            var stop = function () { running = false; clearInterval(timer); };
+            if (pin !== null) {
+                var n = Math.max(0, Math.min(shots.length - 1, +pin || 0));
+                seq.classList.add('snap'); stage.classList.add('snap'); if (wrap) wrap.classList.add('snap'); shots.forEach(function (x) { x.loading = 'eager'; });
+                show(n, true);
+                if (n === 0 && pinT !== null) script(+pinT, true);
+                return;
+            }
+            shots[0].classList.add('on');
+            if (!('IntersectionObserver' in window)) { start(); return; }
+            var vis = false, tabOn = !document.hidden;
+            var sync = function () { if (vis && tabOn) start(); else stop(); };
+            new IntersectionObserver(function (es) { vis = es[0].isIntersecting; sync(); }, { threshold: 0.35 }).observe(seq);
+            document.addEventListener('visibilitychange', function () { tabOn = !document.hidden; sync(); });
+        };
+        /* Optional parts: stage data-more="a b c" names pictures (in data-base) that may not exist yet. The part is added only if ALL of them load,
+           so a missing picture never shows as a broken image or an empty step. Attributes data-more-in / -dur / -label describe the part. */
+        var loadMore = function (seq) {
+            var stage = seq.querySelector('.seq-stage'), names = (stage.getAttribute('data-more') || '').split(' ').filter(Boolean);
+            if (!names.length || !window.Promise) return Promise.resolve();
+            var base = stage.getAttribute('data-base') || '', durs = (stage.getAttribute('data-more-dur') || '').split(' ');
+            return Promise.all(names.map(function (n) { return new Promise(function (ok, no) { var im = new Image(); im.onload = ok; im.onerror = no; im.src = base + n + '.jpg'; }); })).then(function () {
+                names.forEach(function (n, k) {
+                    var im = document.createElement('img');
+                    im.className = 'seq-s'; im.src = base + n + '.jpg'; im.alt = ''; im.width = 780; im.height = 1688; im.decoding = 'async';
+                    im.setAttribute('data-in', stage.getAttribute('data-more-in') || 'fade'); im.setAttribute('data-dur', durs[k] || '1400');
+                    if (k === 0) { im.setAttribute('data-in', 'slide'); if (stage.getAttribute('data-more-label')) im.setAttribute('data-label', stage.getAttribute('data-more-label')); }
+                    else if (im.getAttribute('data-in') === 'fade') im.style.transitionDuration = '.5s';
+                    var typer = stage.querySelector('.seq-type'); stage.insertBefore(im, typer);
+                });
+            }, function () { /* a picture is missing: skip the whole part */ });
+        };
+        seqs.forEach(function (seq) { loadMore(seq).then(function () { setup(seq); }); });
     })();
     </script>
 </body>
